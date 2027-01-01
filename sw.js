@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vo-beauty-v10';
+const CACHE_NAME = 'vo-beauty-v11';
 const ASSETS = [
   './',
   './index.html',

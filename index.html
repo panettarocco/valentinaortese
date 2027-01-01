@@ -78,10 +78,10 @@
 
     .hydration-water-bg {
       background-image:
-        linear-gradient(135deg, rgba(235, 246, 253, 0.88) 0%, rgba(208, 232, 248, 0.78) 100%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 110 110'%3E%3Cg fill='none' stroke='%230077b6' stroke-opacity='0.24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M55 18C42 36 33 50 33 63a22 22 0 0 0 44 0c0-13-9-27-22-45z'/%3E%3Cpath d='M46 66a10 10 0 0 0 8 8'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: cover, 110px 110px;
-      background-position: center, right 10px bottom -6px;
+        linear-gradient(135deg, rgba(235, 246, 253, 0.72) 0%, rgba(206, 232, 249, 0.65) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'%3E%3Cg fill='none' stroke='%230077b6' stroke-opacity='0.34' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M56 16C42 35 32 50 32 64a24 24 0 0 0 48 0c0-14-10-29-24-48z'/%3E%3Cpath d='M46 67a11 11 0 0 0 9 9'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover, 112px 112px;
+      background-position: center, right 10px bottom -4px;
       background-repeat: no-repeat, no-repeat;
     }
 
@@ -315,10 +315,11 @@
               <div>
                 <h4 class="text-xs font-semibold text-espresso-soft uppercase tracking-wider flex items-center gap-1.5">
                   <span>Sonno &amp; Riposo</span>
-                  <svg class="w-4 h-4 text-salvia-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 13h5l-5 6h5"/>
-                    <path d="M11 8h4.5L11 13.5h4.5"/>
-                    <path d="M17 4h3.5L17 8h3.5"/>
+                  <svg class="w-5 h-5 text-salvia-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 18v-9"/>
+                    <path d="M3 14h18v4"/>
+                    <path d="M21 14v-2a3 3 0 0 0-3-3h-8v5"/>
+                    <circle cx="6.5" cy="11" r="1.5"/>
                   </svg>
                 </h4>
                 <p class="text-[11px] text-espresso-soft">La pelle si rigenera di notte</p>
@@ -420,14 +421,10 @@
             <span id="massage-label" class="text-[11px] uppercase tracking-widest text-salvia-dark mt-1">Applicazione Crema</span>
           </div>
 
-          <button onclick="openMassageGuideModal()"
-            class="mt-4 px-4 py-1.5 rounded-full bg-white/80 border border-[#cfa499] text-xs font-semibold text-[#9b6a5d] shadow-sm active:scale-95 transition">
+          <button id="massage-guide-btn" onclick="openMassageGuideModal()"
+            class="mt-5 px-5 py-2 rounded-full bg-white/85 border border-[#cfa499] text-xs font-semibold text-[#9b6a5d] shadow-sm active:scale-95 transition">
             Istruzioni
           </button>
-
-          <p class="text-xs text-espresso-soft mt-3 max-w-xs leading-relaxed">
-            Esegui movimenti dolci dal centro del viso verso l'esterno e dal basso verso l'alto per stimolare la microcircolazione.
-          </p>
 
           <div class="flex gap-3 mt-5">
             <button id="massage-toggle-btn" onclick="toggleMassage()"
@@ -764,12 +761,12 @@
         <div class="flex items-end gap-3">
           <div class="p-[2.5px] rounded-full bg-gradient-to-br from-[#c8a878] via-[#e3b1a3] to-[#8fa196] shadow-md shrink-0">
             <div class="p-[2px] rounded-full bg-white">
-              <img src="./valentina.png" alt="Valentina Ortese" class="w-16 h-16 rounded-full object-cover object-top" />
+              <img src="./valentina.png" alt="Valentina Ortese" style="width: 58px; height: 58px;" class="rounded-full object-cover object-top" />
             </div>
           </div>
           <div class="text-right pb-0.5">
             <p class="text-xs italic text-espresso-soft font-medium leading-tight">da una idea di Valentina Ortese</p>
-            <p class="text-[11px] text-espresso-soft/80 leading-tight mt-0.5">Ver. 1.3</p>
+            <p class="text-[11px] text-espresso-soft/80 leading-tight mt-0.5">Ver. 1.4</p>
           </div>
         </div>
       </footer>
@@ -780,7 +777,7 @@
   <!-- NAVIGAZIONE INFERIORE FISSA (5 Schede) -->
   <nav class="fixed bottom-0 left-0 right-0 z-40 glass-nav nav-safe-pb pt-2 px-1.5">
     <div class="mx-auto max-w-md grid grid-cols-5 gap-0.5">
-      <button onclick="switchTab('oggi')" id="nav-oggi" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-salvia-dark transition">
+      <button onclick="switchTab('oggi')" id="nav-oggi" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-salvia-dark bg-[#cfa499]/30 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8-4.9-3.6h6.1L12 3z"/>
         </svg>
@@ -800,7 +797,7 @@
           <rect x="3.5" y="5" width="17" height="15.5" rx="3"/>
           <path stroke-linecap="round" d="M8 3v4M16 3v4M3.5 10h17"/>
         </svg>
-        <span class="text-[10px] font-medium text-[#52525b]">Prenota</span>
+        <span class="text-[10px] font-medium text-[#9a6b2f]">Prenota</span>
       </button>
 
       <button onclick="switchTab('statistiche')" id="nav-statistiche" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-espresso-soft transition">
@@ -898,7 +895,7 @@
       <button onclick="closeMassageGuideModal()" aria-label="Chiudi"
         class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/85 border border-white text-espresso text-xs font-bold">✕</button>
       <h4 class="font-serif text-2xl font-semibold text-espresso pr-8">Passaggi per un Massaggio Corretto</h4>
-      <p class="text-[11px] text-espresso-soft mt-0.5 mb-3.5">Segui la direzione delle frecce con pressioni dolci e costanti.</p>
+      <p class="text-[11px] text-espresso-soft mt-1 mb-3 leading-relaxed">Esegui movimenti dolci dal centro del viso verso l'esterno e dal basso verso l'alto per stimolare la microcircolazione.</p>
       <div class="grid grid-cols-2 gap-2.5">
         <div class="rounded-2xl bg-white/65 border border-white/85 p-2.5 text-center">
           <svg viewBox="0 0 100 108" class="w-16 h-18 mx-auto mb-1.5" fill="none" aria-hidden="true">
@@ -951,6 +948,38 @@
         </div>
       </div>
       <button onclick="closeMassageGuideModal()" class="mt-4 w-full py-2.5 rounded-2xl bg-salvia text-white text-xs font-semibold shadow-sm active:scale-95 transition">Chiudi</button>
+    </div>
+  </div>
+
+  <!-- Modal Istruzioni Applicazione Crema -->
+  <div id="cream-guide-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-espresso/35 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-5 max-w-sm w-full shadow-2xl relative">
+      <button onclick="closeCreamGuideModal()" aria-label="Chiudi"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/85 border border-white text-espresso text-xs font-bold">✕</button>
+      <h4 class="font-serif text-2xl font-semibold text-espresso pr-8">Applicazione Crema</h4>
+      <p class="text-[11px] text-espresso-soft mt-1 mb-3.5 leading-relaxed">Esegui movimenti dolci dal centro del viso verso l'esterno e dal basso verso l'alto per stimolare la microcircolazione.</p>
+      <div class="rounded-2xl bg-white/65 border border-white/85 p-3.5 flex flex-col items-center text-center">
+        <svg viewBox="0 0 120 130" class="w-32 h-36 mb-2" fill="none" aria-hidden="true">
+          <path d="M47 102v20M73 102v20" stroke="#c8a898" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="60" cy="58" rx="34" ry="44" fill="#fbf3ee" stroke="#c8a898" stroke-width="2"/>
+          <path d="M42 50c3-2.5 7.5-2.5 10.5 0M67.5 50c3-2.5 7.5-2.5 10.5 0" stroke="#73655f" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M60 55v13c-2.5 2 2.5 2 5 0" stroke="#c8a898" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M51 82c5 3.5 13 3.5 18 0" stroke="#cfa499" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Punti crema -->
+          <circle cx="60" cy="30" r="2.8" fill="#ffffff" stroke="#cfa499" stroke-width="1.2"/>
+          <circle cx="44" cy="66" r="2.8" fill="#ffffff" stroke="#cfa499" stroke-width="1.2"/>
+          <circle cx="76" cy="66" r="2.8" fill="#ffffff" stroke="#cfa499" stroke-width="1.2"/>
+          <circle cx="60" cy="91" r="2.8" fill="#ffffff" stroke="#cfa499" stroke-width="1.2"/>
+          <!-- Frecce -->
+          <path d="M54 30H38M42 26l-4 4 4 4" stroke="#5e7066" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M66 30h16M78 26l4 4-4 4" stroke="#5e7066" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M40 66L28 57M29 61l-1-4 4-1" stroke="#9b6a5d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M80 66l12-9M91 61l1-4-4-1" stroke="#9b6a5d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M60 116V102M56 106l4-4 4 4" stroke="#5e7066" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="text-[11px] text-espresso leading-relaxed">Scalda una piccola quantità di crema tra le dita, applicala su fronte, zigomi e mento, poi stendila verso l'esterno.</p>
+      </div>
+      <button onclick="closeCreamGuideModal()" class="mt-4 w-full py-2.5 rounded-2xl bg-[#cfa499] text-white text-xs font-semibold shadow-sm active:scale-95 transition">Chiudi</button>
     </div>
   </div>
 
@@ -1177,7 +1206,7 @@
       let html = '';
       for (let i = 1; i <= 8; i++) {
         const filled = i <= day.water;
-        html += `<div class="h-2.5 flex-1 rounded-full transition-all duration-300 ${filled ? 'bg-salvia shadow-sm' : 'bg-white/65 border border-white/80'}"></div>`;
+        html += `<div class="h-2.5 flex-1 rounded-full transition-all duration-300 ${filled ? 'bg-[#0077b6] shadow-sm' : 'bg-white/75 border border-[#0077b6]/25'}"></div>`;
       }
       document.getElementById('water-dots').innerHTML = html;
     }
@@ -1429,7 +1458,7 @@
       document.getElementById(`tab-${tabName}`).classList.add('active');
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.remove('text-salvia-dark');
+        btn.classList.remove('text-salvia-dark', 'bg-[#cfa499]/30');
         btn.classList.add('text-espresso-soft');
         btn.querySelector('span').classList.remove('font-semibold');
         btn.querySelector('span').classList.add('font-medium');
@@ -1437,7 +1466,7 @@
 
       const activeBtn = document.getElementById(`nav-${tabName}`);
       activeBtn.classList.remove('text-espresso-soft');
-      activeBtn.classList.add('text-salvia-dark');
+      activeBtn.classList.add('text-salvia-dark', 'bg-[#cfa499]/30');
       activeBtn.querySelector('span').classList.remove('font-medium');
       activeBtn.querySelector('span').classList.add('font-semibold');
 
@@ -1659,12 +1688,15 @@
       document.getElementById('massage-label').textContent = seconds === 30 ? 'Applicazione Crema' : 'Massaggio Viso';
       document.getElementById('massage-toggle-btn').textContent = 'Avvia';
       const b30 = document.getElementById('preset-30s'), b60 = document.getElementById('preset-1m');
+      const guideBtn = document.getElementById('massage-guide-btn');
       if (seconds === 30) {
         b30.className = 'px-5 py-2 rounded-full text-xs font-semibold border transition bg-white text-espresso border-white shadow-sm';
         b60.className = 'px-5 py-2 rounded-full text-xs font-semibold border transition bg-white/45 text-espresso-soft border-white/70';
+        if (guideBtn) guideBtn.className = 'mt-5 px-5 py-2 rounded-full bg-white/85 border border-[#cfa499] text-xs font-semibold text-[#9b6a5d] shadow-sm active:scale-95 transition';
       } else {
         b60.className = 'px-5 py-2 rounded-full text-xs font-semibold border transition bg-white text-espresso border-white shadow-sm';
         b30.className = 'px-5 py-2 rounded-full text-xs font-semibold border transition bg-white/45 text-espresso-soft border-white/70';
+        if (guideBtn) guideBtn.className = 'mt-5 px-5 py-2 rounded-full bg-white/85 border border-[#8fa196] text-xs font-semibold text-[#5a9e78] shadow-sm active:scale-95 transition';
       }
       releaseKeepAwakeIfIdle();
     }
@@ -1691,8 +1723,12 @@
       }, 1000);
     }
     function resetMassage() { setMassageDuration(massageDuration); }
-    function openMassageGuideModal() { document.getElementById('massage-guide-modal').classList.remove('hidden'); }
+    function openMassageGuideModal() {
+      if (massageDuration === 30) document.getElementById('cream-guide-modal').classList.remove('hidden');
+      else document.getElementById('massage-guide-modal').classList.remove('hidden');
+    }
     function closeMassageGuideModal() { document.getElementById('massage-guide-modal').classList.add('hidden'); }
+    function closeCreamGuideModal() { document.getElementById('cream-guide-modal').classList.add('hidden'); }
 
     // Brani MP3 nella root del repository
     let audioCtx = null, activeTrack = null;
