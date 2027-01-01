@@ -1,26 +1,32 @@
 {
-  "name": "Valentina Ortese Beauty",
-  "short_name": "Ortese Beauty",
-  "description": "Diario skincare, relax, idratazione e contatti per le clienti di Valentina Ortese.",
+  "name": "Valentina Ortese • Beauty & Relax",
+  "short_name": "VO Beauty",
+  "description": "Routine quotidiana di skincare, idratazione, relax e raccolta fedeltà.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f7efe8",
-  "theme_color": "#c99b8c",
-  "lang": "it-IT",
+  "background_color": "#fbf7f4",
+  "theme_color": "#f7ebe6",
+  "lang": "it",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
