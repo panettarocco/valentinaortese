@@ -69,11 +69,11 @@
     }
 
     .glass-hero-brand {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(243, 221, 214, 0.56) 52%, rgba(199, 214, 204, 0.46) 100%);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 16px 36px -14px rgba(102, 76, 67, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(243, 221, 214, 0.62) 52%, rgba(199, 214, 204, 0.52) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 16px 36px -14px rgba(102, 76, 67, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.98);
     }
 
     .brand-gradient-text {
@@ -86,29 +86,31 @@
 
     .botanical-corner {
       position: absolute;
-      top: -10px;
-      right: -8px;
-      width: 148px;
-      height: 112px;
+      top: -6px;
+      right: -4px;
+      width: 184px;
+      height: 132px;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.74;
-      filter: drop-shadow(0 6px 14px rgba(94, 112, 102, 0.12));
+      opacity: 0.96;
+      filter: drop-shadow(0 8px 16px rgba(94, 112, 102, 0.18));
     }
 
-    .glass-pill {
-      background: rgba(255, 255, 255, 0.5);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.7);
+    .hydration-water-bg {
+      background-image:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(226, 239, 236, 0.68) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%238fa196' stroke-opacity='0.22' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M42 36h36l-4 52a6 6 0 0 1-6 5.6H52a6 6 0 0 1-6-5.6l-4-52z'/%3E%3Cpath d='M44.5 56c8-4 23 4 31-1'/%3E%3Cpath d='M60 18c-5 7-8 11-8 14a8 8 0 0 0 16 0c0-3-3-7-8-14z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover, 120px 120px;
+      background-position: center, right 6px bottom -8px;
+      background-repeat: no-repeat, no-repeat;
     }
 
     .glass-nav {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.76);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      border-top: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 -8px 30px rgba(71, 60, 56, 0.07);
+      border-top: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 -8px 30px rgba(71, 60, 56, 0.08);
     }
 
     .tab-panel {
@@ -165,55 +167,57 @@
     .accordion-arrow { transition: transform 0.25s ease; }
     .accordion-open .accordion-arrow { transform: rotate(180deg); }
 
-    .safe-pb { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
-    .nav-safe-pb { padding-bottom: calc(0.6rem + env(safe-area-inset-bottom)); }
+    .safe-pb { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+    .nav-safe-pb { padding-bottom: calc(0.55rem + env(safe-area-inset-bottom)); }
 
     #toast { transition: opacity 0.3s ease, transform 0.3s ease; }
   </style>
 </head>
 <body class="antialiased selection:bg-cipria selection:text-espresso">
 
-  <div class="mx-auto w-full max-w-md min-h-screen px-4 pt-5 safe-pb relative">
+  <div class="mx-auto w-full max-w-md min-h-screen px-4 pt-3 safe-pb relative">
 
-    <!-- HEADER SUPERIORE ENFATIZZATO CON DISEGNO BOTANICO -->
-    <header class="glass-hero-brand rounded-3xl px-4 py-4 mb-5 relative overflow-hidden">
-      <svg class="botanical-corner" viewBox="0 0 180 135" fill="none" aria-hidden="true">
+    <!-- HEADER FISSO IN ALTO CON DISEGNO BOTANICO PIÙ VISIBILE -->
+    <header class="sticky top-2 z-30 glass-hero-brand rounded-3xl px-4 py-3.5 mb-5 overflow-hidden">
+      <svg class="botanical-corner" viewBox="0 0 210 150" fill="none" aria-hidden="true">
         <defs>
-          <linearGradient id="leafSage" x1="20" y1="10" x2="165" y2="120" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#8fa196" stop-opacity="0.72"/>
-            <stop offset="100%" stop-color="#5e7066" stop-opacity="0.38"/>
+          <linearGradient id="leafSageStrong" x1="15" y1="8" x2="195" y2="135" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7f9688" stop-opacity="0.92"/>
+            <stop offset="100%" stop-color="#4e6357" stop-opacity="0.62"/>
           </linearGradient>
-          <linearGradient id="leafRose" x1="60" y1="0" x2="175" y2="95" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#dfb7ad" stop-opacity="0.78"/>
-            <stop offset="100%" stop-color="#c79e96" stop-opacity="0.28"/>
+          <linearGradient id="leafRoseStrong" x1="55" y1="0" x2="205" y2="115" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#e3b1a3" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#be8677" stop-opacity="0.52"/>
           </linearGradient>
         </defs>
-        <path d="M72 -8C76 54 118 96 186 102" stroke="url(#leafRose)" stroke-width="1.3" stroke-dasharray="3 4"/>
-        <path d="M98 -12C102 42 136 74 190 78" stroke="url(#leafSage)" stroke-width="1.1"/>
-        <path d="M168 118C136 88 112 52 96 6" stroke="#5e7066" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/>
-        <path d="M126 62C107 57 93 64 85 77C102 80 117 75 126 62Z" fill="url(#leafSage)"/>
-        <path d="M108 32C90 26 76 33 69 45C85 49 99 44 108 32Z" fill="url(#leafRose)"/>
-        <path d="M138 74C154 66 168 71 177 82C162 89 148 86 138 74Z" fill="url(#leafRose)"/>
-        <path d="M119 44C135 36 148 41 157 52C142 59 129 56 119 44Z" fill="url(#leafSage)"/>
-        <path d="M103 18C116 11 127 15 135 24C123 30 112 28 103 18Z" fill="url(#leafSage)"/>
-        <circle cx="82" cy="18" r="2.2" fill="#c79e96" fill-opacity="0.75"/>
-        <circle cx="154" cy="24" r="1.8" fill="#8fa196" fill-opacity="0.7"/>
-        <circle cx="168" cy="56" r="2.5" fill="#dfb7ad" fill-opacity="0.75"/>
+        <!-- Archi armonici -->
+        <path d="M68 -10C74 62 122 108 205 116" stroke="url(#leafRoseStrong)" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <path d="M98 -14C104 48 144 84 208 88" stroke="url(#leafSageStrong)" stroke-width="1.5"/>
+        <!-- Ramo -->
+        <path d="M188 134C152 98 122 56 102 4" stroke="#4e6357" stroke-width="2" stroke-linecap="round" opacity="0.78"/>
+        <!-- Foglie sinistra -->
+        <path d="M138 72C114 66 96 74 86 90C108 94 126 88 138 72Z" fill="url(#leafSageStrong)"/>
+        <path d="M116 36C94 29 77 37 68 52C88 57 105 51 116 36Z" fill="url(#leafRoseStrong)"/>
+        <!-- Foglie destra -->
+        <path d="M152 86C172 76 189 82 200 96C182 104 164 100 152 86Z" fill="url(#leafRoseStrong)"/>
+        <path d="M130 50C150 40 166 46 177 60C158 68 142 64 130 50Z" fill="url(#leafSageStrong)"/>
+        <path d="M112 20C128 11 142 16 152 28C136 35 123 32 112 20Z" fill="url(#leafRoseStrong)"/>
+        <!-- Fiori stilizzati / punti luce -->
+        <circle cx="82" cy="18" r="4" fill="#dfa99b" fill-opacity="0.88"/>
+        <circle cx="168" cy="24" r="3.2" fill="#7f9688" fill-opacity="0.85"/>
+        <circle cx="188" cy="64" r="4.5" fill="#e3b1a3" fill-opacity="0.9"/>
+        <circle cx="146" cy="112" r="3" fill="#5e7066" fill-opacity="0.75"/>
       </svg>
 
       <div class="relative z-10 flex items-center justify-between gap-2">
         <div class="min-w-0">
-          <p class="font-serif italic text-[2rem] sm:text-[2.15rem] font-bold leading-none tracking-tight brand-gradient-text truncate">
+          <p class="font-serif italic text-[2.1rem] sm:text-[2.25rem] font-bold leading-none tracking-tight brand-gradient-text truncate">
             Valentina Ortese
           </p>
           <div class="flex items-center gap-2 mt-1.5">
-            <span class="h-[2px] w-7 rounded-full bg-gradient-to-r from-[#c79e96] to-[#8fa196]"></span>
+            <span class="h-[2.5px] w-8 rounded-full bg-gradient-to-r from-[#c79e96] to-[#8fa196]"></span>
             <h1 class="text-[11px] uppercase tracking-[0.26em] font-semibold text-espresso-soft">Beauty &amp; Relax</h1>
           </div>
-        </div>
-        <div class="glass-pill rounded-full px-3.5 py-1.5 flex items-center gap-2 shadow-sm shrink-0">
-          <span class="w-2 h-2 rounded-full bg-salvia animate-pulse"></span>
-          <span id="header-date-short" class="text-xs font-medium text-espresso-soft">Oggi</span>
         </div>
       </div>
     </header>
@@ -224,14 +228,26 @@
     <main id="tab-oggi" class="tab-panel active space-y-4">
 
       <section class="glass-card rounded-3xl p-5">
-        <div class="flex items-start justify-between gap-3">
-          <div>
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
             <p class="text-xs text-espresso-soft capitalize" id="today-full-date"></p>
-            <h2 class="font-serif text-3xl font-semibold text-espresso mt-0.5" id="greeting-heading">
+            <h2 class="font-serif text-3xl font-semibold text-espresso mt-0.5 truncate" id="greeting-heading">
               Ciao ✨
             </h2>
           </div>
-          <div class="text-right">
+
+          <!-- Icona Raccolta Fedeltà al centro tra Ciao e Percentuale -->
+          <button onclick="openLoyaltyModal()" aria-label="Raccolta Fedeltà"
+            class="shrink-0 w-12 h-12 rounded-2xl bg-gradient-to-br from-white/95 to-cipria/80 border border-white shadow-md flex flex-col items-center justify-center active:scale-95 transition relative">
+            <svg class="w-5 h-5 text-[#9b6a5d]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3c2.4 2.5 4 4.8 4 7a4 4 0 1 1-8 0c0-2.2 1.6-4.5 4-7z"/>
+              <path d="M7 18h10"/>
+              <path d="M9 21h6"/>
+            </svg>
+            <span id="loyalty-badge-count" class="text-[9px] font-bold text-salvia-dark leading-none mt-0.5">0pt</span>
+          </button>
+
+          <div class="text-right shrink-0">
             <span id="progress-percent" class="text-2xl font-semibold text-salvia-dark">0%</span>
             <p class="text-[10px] uppercase tracking-wider text-espresso-soft">Oggi</p>
           </div>
@@ -261,7 +277,8 @@
         <div class="grid grid-cols-2 gap-2.5" id="skincare-grid"></div>
       </section>
 
-      <section class="glass-card rounded-3xl p-5">
+      <!-- Idratazione con sfondo tenue bicchiere d'acqua -->
+      <section class="glass-card hydration-water-bg rounded-3xl p-5">
         <div class="flex items-center justify-between">
           <div>
             <h3 class="font-serif text-xl font-semibold text-espresso">Idratazione</h3>
@@ -269,7 +286,7 @@
           </div>
           <div class="flex items-center gap-3">
             <button onclick="updateWater(-1)" aria-label="Rimuovi bicchiere"
-              class="w-10 h-10 rounded-2xl bg-white/75 border border-white shadow-sm flex items-center justify-center text-xl font-medium text-espresso active:scale-95 transition">−</button>
+              class="w-10 h-10 rounded-2xl bg-white/80 border border-white shadow-sm flex items-center justify-center text-xl font-medium text-espresso active:scale-95 transition">−</button>
             <div class="text-center min-w-[2.5rem]">
               <span id="water-count" class="text-2xl font-semibold text-salvia-dark">0</span>
               <span class="text-[10px] block text-espresso-soft">/ 8</span>
@@ -281,6 +298,7 @@
         <div id="water-dots" class="flex justify-between gap-1.5 mt-4"></div>
       </section>
 
+      <!-- Alimentazione & Sonno (espandibile) -->
       <section class="glass-card rounded-3xl p-5" id="acc-alimentazione">
         <button onclick="toggleAccordion('acc-alimentazione')" class="w-full flex items-center justify-between text-left">
           <h3 class="font-serif text-xl font-semibold text-espresso">Alimentazione &amp; Sonno</h3>
@@ -292,14 +310,14 @@
             <h4 class="text-xs font-semibold text-espresso-soft uppercase tracking-wider mb-2.5">Alimentazione</h4>
             <div class="grid grid-cols-2 gap-2.5">
               <button onclick="setMeal('healthy')" id="meal-healthy"
-                class="rounded-2xl p-3 border text-left transition active:scale-[0.98] bg-white/55 border-white/80">
-                <span class="text-lg block mb-1">🥗</span>
+                class="rounded-2xl p-3.5 border text-left transition active:scale-[0.98] bg-white/55 border-white/80">
+                <span class="text-3xl block mb-1.5">🥗</span>
                 <span class="text-xs font-semibold text-espresso block">Mangiato Sano</span>
                 <span class="text-[10px] text-espresso-soft">Equilibrio e freschezza</span>
               </button>
               <button onclick="setMeal('cheat')" id="meal-cheat"
-                class="rounded-2xl p-3 border text-left transition active:scale-[0.98] bg-white/55 border-white/80">
-                <span class="text-lg block mb-1">🍫</span>
+                class="rounded-2xl p-3.5 border text-left transition active:scale-[0.98] bg-white/55 border-white/80">
+                <span class="text-3xl block mb-1.5">🍫</span>
                 <span class="text-xs font-semibold text-espresso block">Piccolo Sgarro</span>
                 <span class="text-[10px] text-espresso-soft">Va bene così, coccolati</span>
               </button>
@@ -326,6 +344,7 @@
         </div>
       </section>
 
+      <!-- Benessere & Mindful (espandibile) -->
       <section class="glass-card rounded-3xl p-5" id="acc-benessere">
         <button onclick="toggleAccordion('acc-benessere')" class="w-full flex items-center justify-between text-left">
           <div class="flex items-center gap-2.5">
@@ -337,6 +356,7 @@
         <div class="accordion-content mt-3.5 space-y-2.5" id="mindful-list"></div>
       </section>
 
+      <!-- Mood & Luminosità pelle -->
       <section class="glass-card rounded-3xl p-5">
         <h3 class="font-serif text-xl font-semibold text-espresso mb-1">Mood &amp; Luminosità Pelle</h3>
         <p class="text-[11px] text-espresso-soft mb-3">Come senti la tua pelle oggi? (Utile da condividere in cabina)</p>
@@ -424,20 +444,19 @@
         </div>
       </section>
 
-      <!-- 3 Brani diversi + Suoni della Foresta -->
+      <!-- 3 Brani + Foresta (senza scritta offline) -->
       <section class="glass-card rounded-3xl p-5 space-y-2.5">
         <div class="flex items-center justify-between mb-1">
           <h3 class="font-serif text-xl font-semibold text-espresso">Suoni &amp; Brani Relax</h3>
-          <span class="text-[11px] text-espresso-soft">Offline</span>
         </div>
 
         <button onclick="toggleTrack(0)" data-track="0"
           class="track-btn w-full flex items-center justify-between p-3.5 rounded-2xl bg-white/60 border border-white/85 transition active:scale-[0.98]">
           <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-cipria/70 flex items-center justify-center text-base">🎹</span>
+            <span class="w-10 h-10 rounded-xl bg-cipria/75 flex items-center justify-center text-lg">🎹</span>
             <div class="text-left">
-              <p class="text-xs font-semibold text-espresso">Notturno al Chiaro di Luna</p>
-              <p class="text-[10px] text-espresso-soft">Arpeggio dolce in loop</p>
+              <p class="text-xs font-semibold text-espresso">Notturno di Cristallo</p>
+              <p class="text-[10px] text-espresso-soft">Arpeggio morbido con riverbero</p>
             </div>
           </div>
           <span class="play-icon text-salvia-dark font-bold text-sm">▶</span>
@@ -446,10 +465,10 @@
         <button onclick="toggleTrack(1)" data-track="1"
           class="track-btn w-full flex items-center justify-between p-3.5 rounded-2xl bg-white/60 border border-white/85 transition active:scale-[0.98]">
           <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-sabbia flex items-center justify-center text-base">🕯️</span>
+            <span class="w-10 h-10 rounded-xl bg-sabbia flex items-center justify-center text-lg">🕯️</span>
             <div class="text-left">
-              <p class="text-xs font-semibold text-espresso">Breathing Pads</p>
-              <p class="text-[10px] text-espresso-soft">Suoni avvolgenti per il respiro</p>
+              <p class="text-xs font-semibold text-espresso">Velluto di Spa</p>
+              <p class="text-[10px] text-espresso-soft">Accordi caldi e respiro lento</p>
             </div>
           </div>
           <span class="play-icon text-salvia-dark font-bold text-sm">▶</span>
@@ -458,7 +477,7 @@
         <button onclick="toggleTrack(2)" data-track="2"
           class="track-btn w-full flex items-center justify-between p-3.5 rounded-2xl bg-white/60 border border-white/85 transition active:scale-[0.98]">
           <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-cipria/50 flex items-center justify-center text-base">🔔</span>
+            <span class="w-10 h-10 rounded-xl bg-cipria/55 flex items-center justify-center text-lg">🔔</span>
             <div class="text-left">
               <p class="text-xs font-semibold text-espresso">Campane Tibetane &amp; Respiro</p>
               <p class="text-[10px] text-espresso-soft">Rintocchi armonici cadenzati</p>
@@ -470,7 +489,7 @@
         <button onclick="toggleTrack(3)" data-track="3"
           class="track-btn w-full flex items-center justify-between p-3.5 rounded-2xl bg-white/60 border border-white/85 transition active:scale-[0.98]">
           <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-salvia/20 flex items-center justify-center text-base">🌲</span>
+            <span class="w-10 h-10 rounded-xl bg-salvia/20 flex items-center justify-center text-lg">🌲</span>
             <div class="text-left">
               <p class="text-xs font-semibold text-espresso">Suoni della Foresta</p>
               <p class="text-[10px] text-espresso-soft">Brezza leggera e natura</p>
@@ -482,30 +501,30 @@
     </main>
 
     <!-- =========================================================
-         SCHEDA 3: STUDI
+         SCHEDA 3: PRENOTA (ex Studi)
     ========================================================== -->
-    <main id="tab-studi" class="tab-panel space-y-4">
+    <main id="tab-prenota" class="tab-panel space-y-4">
       <section class="glass-card rounded-3xl p-5">
-        <h2 class="font-serif text-3xl font-semibold text-espresso">I Miei Studi</h2>
+        <h2 class="font-serif text-3xl font-semibold text-espresso">Prenota</h2>
         <p class="text-xs text-espresso-soft mt-1">Trattamenti viso, corpo e consulenze personalizzate su appuntamento.</p>
 
         <!-- Studio Milano -->
         <div class="mt-5 rounded-2xl bg-white/60 border border-white/85 p-4">
           <div class="flex items-center justify-between gap-2">
             <h3 class="font-serif text-2xl font-semibold text-espresso">Studio Milano</h3>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2.5">
               <a href="https://www.google.com/maps/search/?api=1&query=Milano+Valentina+Ortese"
                  target="_blank" rel="noopener" aria-label="Indicazioni Google Maps Studio Milano"
-                 class="w-9 h-9 rounded-xl bg-white/85 border border-white flex items-center justify-center shadow-sm active:scale-95 transition">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+                 class="w-11 h-11 rounded-2xl bg-white/90 border border-white flex items-center justify-center shadow-sm active:scale-95 transition">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
                   <path d="M12 2.5C8.36 2.5 5.4 5.46 5.4 9.1c0 4.95 6.6 12.4 6.6 12.4s6.6-7.45 6.6-12.4c0-3.64-2.96-6.6-6.6-6.6z" fill="#ea4335"/>
                   <circle cx="12" cy="9.1" r="2.5" fill="#fff"/>
                 </svg>
               </a>
               <a href="https://wa.me/393534245047?text=Ciao%20Valentina%2C%20vorrei%20prenotare%20un%20appuntamento%20allo%20studio%20di%20Milano."
                  target="_blank" rel="noopener" aria-label="WhatsApp Studio Milano"
-                 class="w-9 h-9 rounded-xl bg-[#25d366] text-white flex items-center justify-center shadow-sm active:scale-95 transition">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                 class="w-11 h-11 rounded-2xl bg-[#25d366] text-white flex items-center justify-center shadow-sm active:scale-95 transition">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/>
                 </svg>
               </a>
@@ -513,7 +532,7 @@
           </div>
           <a href="https://wa.me/393534245047?text=Ciao%20Valentina%2C%20vorrei%20prenotare%20un%20appuntamento%20allo%20studio%20di%20Milano."
              target="_blank" rel="noopener"
-             class="inline-block mt-2 text-xs font-semibold text-salvia-dark underline underline-offset-4">
+             class="inline-block mt-2 text-xs font-semibold text-salvia-dark">
             Prenota su WhatsApp
           </a>
         </div>
@@ -522,19 +541,19 @@
         <div class="mt-3 rounded-2xl bg-white/60 border border-white/85 p-4">
           <div class="flex items-center justify-between gap-2">
             <h3 class="font-serif text-2xl font-semibold text-espresso">Studio Buccinasco</h3>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2.5">
               <a href="https://www.google.com/maps/search/?api=1&query=Buccinasco+Valentina+Ortese"
                  target="_blank" rel="noopener" aria-label="Indicazioni Google Maps Studio Buccinasco"
-                 class="w-9 h-9 rounded-xl bg-white/85 border border-white flex items-center justify-center shadow-sm active:scale-95 transition">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+                 class="w-11 h-11 rounded-2xl bg-white/90 border border-white flex items-center justify-center shadow-sm active:scale-95 transition">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
                   <path d="M12 2.5C8.36 2.5 5.4 5.46 5.4 9.1c0 4.95 6.6 12.4 6.6 12.4s6.6-7.45 6.6-12.4c0-3.64-2.96-6.6-6.6-6.6z" fill="#ea4335"/>
                   <circle cx="12" cy="9.1" r="2.5" fill="#fff"/>
                 </svg>
               </a>
               <a href="https://wa.me/393534245047?text=Ciao%20Valentina%2C%20vorrei%20prenotare%20un%20appuntamento%20allo%20studio%20di%20Buccinasco."
                  target="_blank" rel="noopener" aria-label="WhatsApp Studio Buccinasco"
-                 class="w-9 h-9 rounded-xl bg-[#25d366] text-white flex items-center justify-center shadow-sm active:scale-95 transition">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                 class="w-11 h-11 rounded-2xl bg-[#25d366] text-white flex items-center justify-center shadow-sm active:scale-95 transition">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/>
                 </svg>
               </a>
@@ -542,7 +561,7 @@
           </div>
           <a href="https://wa.me/393534245047?text=Ciao%20Valentina%2C%20vorrei%20prenotare%20un%20appuntamento%20allo%20studio%20di%20Buccinasco."
              target="_blank" rel="noopener"
-             class="inline-block mt-2 text-xs font-semibold text-[#9b6a5d] underline underline-offset-4">
+             class="inline-block mt-2 text-xs font-semibold text-[#9b6a5d]">
             Prenota su WhatsApp
           </a>
         </div>
@@ -550,8 +569,8 @@
         <!-- Prenota telefonicamente -->
         <div class="mt-4">
           <a href="tel:+393534245047"
-             class="w-full py-3 px-4 rounded-2xl bg-salvia text-white text-sm font-semibold shadow-sm active:scale-95 transition flex items-center justify-center gap-2">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+             class="w-full py-3.5 px-4 rounded-2xl bg-salvia text-white text-sm font-semibold shadow-sm active:scale-95 transition flex items-center justify-center gap-2.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
             </svg>
             <span>Prenota telefonicamente</span>
@@ -563,7 +582,7 @@
       <section class="glass-card rounded-3xl p-5 space-y-2.5">
         <h3 class="font-serif text-xl font-semibold text-espresso mb-2">Online &amp; Social</h3>
 
-        <a href="https://www.instagram.com/valentinaortese/" target="_blank" rel="noopener"
+        <a href="https://www.instagram.com/valentina_ortese/" target="_blank" rel="noopener"
            class="flex items-center justify-between p-3.5 rounded-2xl bg-white/65 border border-white/85 hover:bg-white/85 transition active:scale-[0.98]">
           <div class="flex items-center gap-3">
             <span class="w-9 h-9 rounded-xl bg-sabbia flex items-center justify-center">
@@ -583,7 +602,7 @@
             </span>
             <div>
               <p class="text-xs font-semibold text-espresso">Instagram</p>
-              <p class="text-[11px] text-espresso-soft">Consigli quotidiani e novità</p>
+              <p class="text-[11px] text-espresso-soft">@valentina_ortese</p>
             </div>
           </div>
           <span class="text-espresso-soft text-sm">↗</span>
@@ -616,7 +635,65 @@
     </main>
 
     <!-- =========================================================
-         SCHEDA 4: IMPOSTAZIONI
+         SCHEDA 4: STATISTICHE & LIVELLI
+    ========================================================== -->
+    <main id="tab-statistiche" class="tab-panel space-y-4">
+      <section class="glass-card rounded-3xl p-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-serif text-3xl font-semibold text-espresso">I Tuoi Successi</h2>
+            <p class="text-xs text-espresso-soft mt-0.5">Costanza, rituali e traguardi raggiunti.</p>
+          </div>
+          <div id="current-level-pill" class="px-3.5 py-2 rounded-2xl bg-white/80 border border-white text-center shadow-sm">
+            <span id="current-level-icon" class="text-xl block leading-none">🥉</span>
+            <span id="current-level-name" class="text-[10px] font-bold text-espresso uppercase tracking-wider">Bronzo</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 mt-4">
+          <div class="rounded-2xl bg-white/60 border border-white/85 p-3.5">
+            <p class="text-[10px] uppercase tracking-wider text-espresso-soft font-semibold">Giorni attivi</p>
+            <p id="stat-days" class="font-serif text-3xl font-bold text-espresso mt-0.5">0</p>
+          </div>
+          <div class="rounded-2xl bg-white/60 border border-white/85 p-3.5">
+            <p class="text-[10px] uppercase tracking-wider text-espresso-soft font-semibold">Rituali completati</p>
+            <p id="stat-rituals" class="font-serif text-3xl font-bold text-salvia-dark mt-0.5">0</p>
+          </div>
+          <div class="rounded-2xl bg-white/60 border border-white/85 p-3.5">
+            <p class="text-[10px] uppercase tracking-wider text-espresso-soft font-semibold">Bicchieri acqua</p>
+            <p id="stat-water" class="font-serif text-3xl font-bold text-[#9b6a5d] mt-0.5">0</p>
+          </div>
+          <div class="rounded-2xl bg-white/60 border border-white/85 p-3.5">
+            <p class="text-[10px] uppercase tracking-wider text-espresso-soft font-semibold">Media sonno</p>
+            <p id="stat-sleep" class="font-serif text-3xl font-bold text-espresso mt-0.5">0h</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card rounded-3xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-xl font-semibold text-espresso">Raccolta Fedeltà</h3>
+          <button onclick="openLoyaltyModal()" class="text-xs font-semibold text-salvia-dark underline underline-offset-4">Inserisci codice</button>
+        </div>
+        <div class="rounded-2xl bg-white/60 border border-white/85 p-4 flex items-center justify-between">
+          <div>
+            <p class="text-xs text-espresso-soft">Punti accumulati</p>
+            <p class="font-serif text-3xl font-bold text-espresso"><span id="stat-loyalty-pts">0</span> <span class="text-sm font-sans font-normal text-espresso-soft">/ 10</span></p>
+          </div>
+          <div class="text-right">
+            <span id="stat-loyalty-reward" class="inline-block px-3 py-1 rounded-full bg-cipria/80 text-xs font-semibold text-espresso">Nessun premio attivo</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card rounded-3xl p-5 space-y-2.5">
+        <h3 class="font-serif text-xl font-semibold text-espresso mb-1">Livelli Beauty &amp; Relax</h3>
+        <div id="levels-list" class="space-y-2"></div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         SCHEDA 5: IMPOSTAZIONI
     ========================================================== -->
     <main id="tab-impostazioni" class="tab-panel space-y-4">
       <section class="glass-card rounded-3xl p-5">
@@ -679,18 +756,23 @@
           </button>
         </div>
       </section>
+
+      <footer class="text-right pr-2 pt-1">
+        <p class="text-xs italic text-espresso-soft font-medium">da una idea di Valentina Ortese</p>
+        <p class="text-[11px] text-espresso-soft/80">Ver. 1.0</p>
+      </footer>
     </main>
 
   </div>
 
-  <!-- NAVIGAZIONE INFERIORE FISSA -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 glass-nav nav-safe-pb pt-2 px-2">
-    <div class="mx-auto max-w-md grid grid-cols-4 gap-1">
+  <!-- NAVIGAZIONE INFERIORE FISSA (5 Schede) -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 glass-nav nav-safe-pb pt-2 px-1.5">
+    <div class="mx-auto max-w-md grid grid-cols-5 gap-0.5">
       <button onclick="switchTab('oggi')" id="nav-oggi" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-salvia-dark transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8-4.9-3.6h6.1L12 3z"/>
         </svg>
-        <span class="text-[11px] font-semibold">Oggi</span>
+        <span class="text-[10px] font-semibold">Oggi</span>
       </button>
 
       <button onclick="switchTab('relax')" id="nav-relax" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-espresso-soft transition">
@@ -698,15 +780,22 @@
           <circle cx="12" cy="12" r="8.5"/>
           <path stroke-linecap="round" d="M12 7.5V12l3 2"/>
         </svg>
-        <span class="text-[11px] font-medium">Relax</span>
+        <span class="text-[10px] font-medium">Relax</span>
       </button>
 
-      <button onclick="switchTab('studi')" id="nav-studi" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-espresso-soft transition">
+      <button onclick="switchTab('prenota')" id="nav-prenota" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-espresso-soft transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-4.5 7-10a7 7 0 10-14 0c0 5.5 7 10 7 10z"/>
-          <circle cx="12" cy="11" r="2.5"/>
+          <rect x="3.5" y="5" width="17" height="15.5" rx="3"/>
+          <path stroke-linecap="round" d="M8 3v4M16 3v4M3.5 10h17"/>
         </svg>
-        <span class="text-[11px] font-medium">Studi</span>
+        <span class="text-[10px] font-medium">Prenota</span>
+      </button>
+
+      <button onclick="switchTab('statistiche')" id="nav-statistiche" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-espresso-soft transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 19V11M10 19V6M16 19v-5M22 19H2"/>
+        </svg>
+        <span class="text-[10px] font-medium">Statistiche</span>
       </button>
 
       <button onclick="switchTab('impostazioni')" id="nav-impostazioni" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-espresso-soft transition">
@@ -714,34 +803,75 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M10.3 4.3a1.7 1.7 0 013.4 0l.2 1.1a6.6 6.6 0 011.7.7l1-.6a1.7 1.7 0 012.4 2.4l-.6 1c.3.5.5 1.1.7 1.7l1.1.2a1.7 1.7 0 010 3.4l-1.1.2a6.6 6.6 0 01-.7 1.7l.6 1a1.7 1.7 0 01-2.4 2.4l-1-.6a6.6 6.6 0 01-1.7.7l-.2 1.1a1.7 1.7 0 01-3.4 0l-.2-1.1a6.6 6.6 0 01-1.7-.7l-1 .6a1.7 1.7 0 01-2.4-2.4l.6-1a6.6 6.6 0 01-.7-1.7l-1.1-.2a1.7 1.7 0 010-3.4l1.1-.2a6.6 6.6 0 01.7-1.7l-.6-1a1.7 1.7 0 012.4-2.4l1 .6a6.6 6.6 0 011.7-.7l.2-1.1z"/>
           <circle cx="12" cy="12" r="2.8"/>
         </svg>
-        <span class="text-[11px] font-medium">Impostazioni</span>
+        <span class="text-[10px] font-medium">Impostazioni</span>
       </button>
     </div>
   </nav>
 
-  <!-- Modal Conferma Reset -->
-  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-espresso/30 backdrop-blur-sm flex items-center justify-center p-5">
-    <div class="glass-card rounded-3xl p-6 max-w-xs w-full text-center shadow-2xl">
-      <div class="text-3xl mb-2">🫧</div>
-      <h4 class="font-serif text-2xl font-semibold text-espresso">Cancellare i dati?</h4>
-      <p class="text-xs text-espresso-soft mt-2 leading-relaxed">
-        Tutti i tuoi progressi giornalieri salvati su questo telefono verranno eliminati. Ti consigliamo di fare prima un backup.
+  <!-- Modal Raccolta Fedeltà -->
+  <div id="loyalty-modal" class="hidden fixed inset-0 z-50 bg-espresso/35 backdrop-blur-sm flex items-center justify-center p-5">
+    <div class="glass-card rounded-3xl p-6 max-w-sm w-full shadow-2xl relative">
+      <button onclick="closeLoyaltyModal()" aria-label="Chiudi"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/80 border border-white text-espresso text-xs font-bold">✕</button>
+
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-11 h-11 rounded-2xl bg-cipria/80 border border-white flex items-center justify-center text-2xl">💆‍♀️</div>
+        <div>
+          <h4 class="font-serif text-2xl font-semibold text-espresso leading-tight">Raccolta Fedeltà</h4>
+          <p class="text-[11px] text-espresso-soft">Massaggi, viso &amp; relax</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white/65 border border-white/85 p-4 text-center mb-4">
+        <p class="text-[10px] uppercase tracking-widest text-espresso-soft font-semibold">Punti attuali</p>
+        <p class="font-serif text-4xl font-bold text-salvia-dark mt-0.5"><span id="loyalty-modal-points">0</span></p>
+        <p id="loyalty-modal-status" class="text-xs font-semibold text-[#9b6a5d] mt-1">Raggiungi 5 punti per €5 o 10 per €15</p>
+      </div>
+
+      <form onsubmit="submitLoyaltyCode(event)" class="space-y-3" autocomplete="off">
+        <label for="loyalty-code-input" class="block text-xs font-semibold text-espresso">Codice o comando</label>
+        <input id="loyalty-code-input" type="text"
+          autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+          name="vo_code_field" data-lpignore="true"
+          placeholder="Inserisci codice..."
+          class="w-full rounded-2xl bg-white/85 border border-white px-4 py-3 text-sm text-espresso placeholder:text-espresso-soft/60 focus:outline-none focus:ring-2 focus:ring-salvia/50" />
+        <button type="submit"
+          class="w-full py-3 rounded-2xl bg-salvia text-white text-sm font-semibold shadow-sm active:scale-95 transition">
+          Conferma
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Conferma Reset con Warning -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-espresso/35 backdrop-blur-sm flex items-center justify-center p-5">
+    <div class="glass-card rounded-3xl p-6 max-w-xs w-full text-center shadow-2xl border border-[#e7b2aa]">
+      <div class="w-12 h-12 mx-auto mb-2 rounded-2xl bg-[#fde7e4] border border-[#f2c2bb] flex items-center justify-center text-[#b44332]">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <h4 class="font-serif text-2xl font-semibold text-[#8d4940]">Warning · Cancellazione dati</h4>
+      <p class="text-xs text-espresso mt-2 leading-relaxed">
+        Stai per eliminare tutti i dati locali dell'app. <strong>ATTENZIONE: si perderanno anche i punti della raccolta fedeltà</strong> e lo storico dei progressi.
       </p>
       <div class="flex gap-2.5 mt-5">
         <button onclick="closeResetModal()"
-          class="flex-1 py-2.5 rounded-2xl bg-white/80 border border-white text-espresso text-xs font-semibold">
+          class="flex-1 py-2.5 rounded-2xl bg-white/85 border border-white text-espresso text-xs font-semibold">
           Annulla
         </button>
         <button onclick="confirmResetAll()"
           class="flex-1 py-2.5 rounded-2xl bg-[#b96b60] text-white text-xs font-semibold shadow-sm">
-          Cancella
+          Cancella tutto
         </button>
       </div>
     </div>
   </div>
 
   <!-- Toast Notifica -->
-  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none translate-y-[-10px]">
+  <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none translate-y-[-10px]">
     <div class="glass-card rounded-full px-5 py-2.5 shadow-lg flex items-center gap-2 border border-white">
       <span id="toast-icon">✨</span>
       <span id="toast-text" class="text-xs font-semibold text-espresso whitespace-nowrap">Salvato</span>
@@ -771,7 +901,7 @@
     const MINDFUL_ITEMS = [
       { key: 'stretching', label: 'Stretching / Attività fisica', desc: 'Anche 10 minuti fanno la differenza', icon: '🧘‍♀️' },
       { key: 'reading', label: 'Momento di lettura', desc: 'Qualche pagina solo per te', icon: '📖' },
-      { key: 'music', label: 'Musica relax', desc: 'Stacca la mente e respira', icon: '🎧' },
+      { key: 'music', label: 'Musica', desc: 'Stacca la mente e respira', icon: '🎧' },
     ];
 
     const MOOD_ITEMS = [
@@ -779,6 +909,15 @@
       { key: 'equilibrata', label: 'Equilibrata', icon: '🌿' },
       { key: 'stanca', label: 'Stanca', icon: '😴' },
       { key: 'secca', label: 'Secca', icon: '💧' },
+    ];
+
+    const LEVELS = [
+      { name: 'Bronzo', icon: '🥉', minRituals: 0, desc: 'Primo passo verso la tua routine' },
+      { name: 'Argento', icon: '🥈', minRituals: 12, desc: 'Costanza in crescita' },
+      { name: 'Oro', icon: '🥇', minRituals: 28, desc: 'Abitudini consolidate' },
+      { name: 'Silver', icon: '💎', minRituals: 45, desc: 'Luminosità e armonia' },
+      { name: 'Premium', icon: '👑', minRituals: 70, desc: 'Cura d’eccellenza quotidiana' },
+      { name: 'Super Premium', icon: '🌟', minRituals: 100, desc: 'Icona assoluta di benessere' },
     ];
 
     function getTodayKey() {
@@ -800,15 +939,16 @@
     function loadStore() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { userName: '', days: {} };
+        if (!raw) return { userName: '', loyaltyPoints: 0, days: {} };
         const parsed = JSON.parse(raw);
-        if (typeof parsed !== 'object' || parsed === null) return { userName: '', days: {} };
+        if (typeof parsed !== 'object' || parsed === null) return { userName: '', loyaltyPoints: 0, days: {} };
         return {
           userName: typeof parsed.userName === 'string' ? parsed.userName : '',
+          loyaltyPoints: typeof parsed.loyaltyPoints === 'number' ? Math.max(0, parsed.loyaltyPoints) : 0,
           days: typeof parsed.days === 'object' && parsed.days !== null ? parsed.days : {}
         };
       } catch (e) {
-        return { userName: '', days: {} };
+        return { userName: '', loyaltyPoints: 0, days: {} };
       }
     }
 
@@ -836,7 +976,6 @@
     function renderDatesAndTip() {
       const now = new Date();
       document.getElementById('today-full-date').textContent = now.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
-      document.getElementById('header-date-short').textContent = now.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
       const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
       document.getElementById('daily-tip').textContent = DAILY_TIPS[dayOfYear % DAILY_TIPS.length];
     }
@@ -845,6 +984,66 @@
       const name = appState.userName.trim();
       document.getElementById('greeting-heading').textContent = name ? `Ciao, ${name} ✨` : 'Ciao ✨';
       document.getElementById('user-name-input').value = name;
+    }
+
+    function getLoyaltyRewardLabel(pts) {
+      if (pts >= 10) return 'Sconto €15 sbloccato';
+      if (pts >= 5) return 'Sconto €5 sbloccato';
+      return 'Nessun premio attivo';
+    }
+
+    function renderLoyalty() {
+      const pts = appState.loyaltyPoints || 0;
+      document.getElementById('loyalty-badge-count').textContent = `${pts}pt`;
+      document.getElementById('loyalty-modal-points').textContent = pts;
+      document.getElementById('loyalty-modal-status').textContent =
+        pts >= 10 ? 'Hai raggiunto 10 punti: sconto di €15!' :
+        pts >= 5 ? 'Hai raggiunto 5 punti: sconto di €5! (10 per €15)' :
+        'Raggiungi 5 punti per €5 o 10 per €15';
+      document.getElementById('stat-loyalty-pts').textContent = pts;
+      document.getElementById('stat-loyalty-reward').textContent = getLoyaltyRewardLabel(pts);
+    }
+
+    function openLoyaltyModal() {
+      const input = document.getElementById('loyalty-code-input');
+      input.value = '';
+      renderLoyalty();
+      document.getElementById('loyalty-modal').classList.remove('hidden');
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function closeLoyaltyModal() {
+      document.getElementById('loyalty-modal').classList.add('hidden');
+      document.getElementById('loyalty-code-input').value = '';
+    }
+
+    function submitLoyaltyCode(event) {
+      event.preventDefault();
+      const input = document.getElementById('loyalty-code-input');
+      const normalized = input.value.trim().toLowerCase().replace(/\s+/g, '');
+      input.value = '';
+
+      if (normalized === '5euro' || normalized === '15euro') {
+        appState.loyaltyPoints = 0;
+        saveStore();
+        renderLoyalty();
+        showToast('Raccolta fedeltà azzerata', '🫧');
+        return;
+      }
+
+      if (normalized === 'ortese' || normalized === 'relax') {
+        if ((appState.loyaltyPoints || 0) < 10) {
+          appState.loyaltyPoints = (appState.loyaltyPoints || 0) + 1;
+        }
+        saveStore();
+        renderLoyalty();
+        if (appState.loyaltyPoints === 5) showToast('Traguardo: sconto di €5!', '🎁');
+        else if (appState.loyaltyPoints === 10) showToast('Traguardo: sconto di €15!', '👑');
+        else showToast('+1 punto raccolta fedeltà', '✨');
+        return;
+      }
+
+      showToast('Codice non valido', '⚠️');
     }
 
     function renderSkincare() {
@@ -857,10 +1056,10 @@
         if (active) done++;
         return `
           <button onclick="toggleSkincare('${item.key}')"
-            class="rounded-2xl p-3.5 border text-left transition active:scale-[0.97] flex flex-col justify-between min-h-[82px]
+            class="rounded-2xl p-3.5 border text-left transition active:scale-[0.97] flex flex-col justify-between min-h-[84px]
             ${active ? 'bg-salvia/90 border-salvia text-white shadow-sm' : 'bg-white/60 border-white/85 text-espresso'}">
             <div class="flex items-center justify-between w-full">
-              <span class="text-lg">${item.icon}</span>
+              <span class="text-2xl">${item.icon}</span>
               <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold
                 ${active ? 'bg-white text-salvia-dark' : 'border border-espresso-soft/30'}">
                 ${active ? '✓' : ''}
@@ -880,14 +1079,14 @@
       let html = '';
       for (let i = 1; i <= 8; i++) {
         const filled = i <= day.water;
-        html += `<div class="h-2.5 flex-1 rounded-full transition-all duration-300 ${filled ? 'bg-salvia shadow-sm' : 'bg-white/60 border border-white/70'}"></div>`;
+        html += `<div class="h-2.5 flex-1 rounded-full transition-all duration-300 ${filled ? 'bg-salvia shadow-sm' : 'bg-white/65 border border-white/80'}"></div>`;
       }
       document.getElementById('water-dots').innerHTML = html;
     }
 
     function renderMeal() {
       const day = getTodayData();
-      const base = 'rounded-2xl p-3 border text-left transition active:scale-[0.98] ';
+      const base = 'rounded-2xl p-3.5 border text-left transition active:scale-[0.98] ';
       document.getElementById('meal-healthy').className = base + (day.meal === 'healthy'
         ? 'bg-salvia/25 border-salvia ring-1 ring-salvia/40'
         : 'bg-white/55 border-white/80');
@@ -913,7 +1112,7 @@
             class="w-full rounded-2xl p-3 border flex items-center justify-between transition active:scale-[0.98]
             ${active ? 'bg-salvia/20 border-salvia/60' : 'bg-white/60 border-white/85'}">
             <div class="flex items-center gap-3 text-left">
-              <span class="w-9 h-9 rounded-xl bg-white/80 flex items-center justify-center text-base">${item.icon}</span>
+              <span class="w-11 h-11 rounded-xl bg-white/85 flex items-center justify-center text-2xl">${item.icon}</span>
               <div>
                 <p class="text-xs font-semibold text-espresso">${item.label}</p>
                 <p class="text-[10px] text-espresso-soft">${item.desc}</p>
@@ -937,7 +1136,7 @@
           <button onclick="setMood('${item.key}')"
             class="rounded-2xl py-2.5 px-1 border flex flex-col items-center gap-1 transition active:scale-95
             ${active ? 'bg-cipria/85 border-[#cfa499] shadow-sm' : 'bg-white/55 border-white/80'}">
-            <span class="text-lg">${item.icon}</span>
+            <span class="text-xl">${item.icon}</span>
             <span class="text-[10px] font-semibold text-espresso">${item.label}</span>
           </button>
         `;
@@ -965,8 +1164,61 @@
       else caption.textContent = "Giornata meravigliosa completata al 100%!";
     }
 
+    function renderStats() {
+      const days = Object.values(appState.days || {});
+      let totalRituals = 0;
+      let totalWater = 0;
+      let sleepSum = 0;
+      let sleepCount = 0;
+
+      days.forEach(d => {
+        const sk = Object.values(d.skincare || {}).filter(Boolean).length;
+        const mf = Object.values(d.mindful || {}).filter(Boolean).length;
+        totalRituals += sk + mf;
+        totalWater += Number(d.water || 0);
+        if (typeof d.sleep === 'number' && !Number.isNaN(d.sleep)) {
+          sleepSum += d.sleep;
+          sleepCount++;
+        }
+      });
+
+      document.getElementById('stat-days').textContent = days.length;
+      document.getElementById('stat-rituals').textContent = totalRituals;
+      document.getElementById('stat-water').textContent = totalWater;
+      document.getElementById('stat-sleep').textContent = sleepCount ? `${(sleepSum / sleepCount).toFixed(1)}h` : '0h';
+
+      let currentLevel = LEVELS[0];
+      LEVELS.forEach(lvl => {
+        if (totalRituals >= lvl.minRituals) currentLevel = lvl;
+      });
+
+      document.getElementById('current-level-icon').textContent = currentLevel.icon;
+      document.getElementById('current-level-name').textContent = currentLevel.name;
+
+      document.getElementById('levels-list').innerHTML = LEVELS.map(lvl => {
+        const unlocked = totalRituals >= lvl.minRituals;
+        const isCurrent = lvl.name === currentLevel.name;
+        return `
+          <div class="rounded-2xl p-3 border flex items-center justify-between
+            ${isCurrent ? 'bg-cipria/75 border-[#cfa499]' : unlocked ? 'bg-salvia/15 border-salvia/40' : 'bg-white/45 border-white/75 opacity-70'}">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-white/85 flex items-center justify-center text-xl">${lvl.icon}</span>
+              <div>
+                <p class="text-xs font-bold text-espresso">${lvl.name}</p>
+                <p class="text-[10px] text-espresso-soft">${lvl.desc}</p>
+              </div>
+            </div>
+            <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full ${unlocked ? 'bg-salvia text-white' : 'bg-white/70 text-espresso-soft'}">
+              ${unlocked ? 'Sbloccato' : `${lvl.minRituals} rituali`}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderAllToday() {
       renderGreeting();
+      renderLoyalty();
       renderSkincare();
       renderWater();
       renderMeal();
@@ -974,18 +1226,19 @@
       renderMindful();
       renderMood();
       updateProgress();
+      renderStats();
       updateSavedDaysCount();
     }
 
     function toggleSkincare(key) {
       const day = getTodayData();
       day.skincare[key] = !day.skincare[key];
-      saveStore(); renderSkincare(); updateProgress();
+      saveStore(); renderSkincare(); updateProgress(); renderStats();
     }
     function updateWater(delta) {
       const day = getTodayData();
       day.water = Math.max(0, Math.min(20, day.water + delta));
-      saveStore(); renderWater(); updateProgress();
+      saveStore(); renderWater(); updateProgress(); renderStats();
     }
     function setMeal(type) {
       const day = getTodayData();
@@ -997,16 +1250,17 @@
       day.sleep = parseFloat(val);
       saveStore();
       document.getElementById('sleep-value').textContent = day.sleep;
+      renderStats();
     }
     function adjustSleep(delta) {
       const day = getTodayData();
       day.sleep = Math.max(3, Math.min(12, Number(day.sleep || 7.5) + delta));
-      saveStore(); renderSleep();
+      saveStore(); renderSleep(); renderStats();
     }
     function toggleMindful(key) {
       const day = getTodayData();
       day.mindful[key] = !day.mindful[key];
-      saveStore(); renderMindful(); updateProgress();
+      saveStore(); renderMindful(); updateProgress(); renderStats();
     }
     function setMood(key) {
       const day = getTodayData();
@@ -1031,7 +1285,77 @@
       activeBtn.querySelector('span').classList.remove('font-medium');
       activeBtn.querySelector('span').classList.add('font-semibold');
 
+      if (tabName === 'statistiche') renderStats();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Wake Lock per mantenere lo schermo acceso durante Respirazione e Cronometro
+    let wakeLockSentinel = null;
+    async function requestKeepAwake() {
+      try {
+        if ('wakeLock' in navigator && !wakeLockSentinel) {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+        }
+      } catch (e) {}
+    }
+    async function releaseKeepAwakeIfIdle() {
+      if (breathRunning || massageRunning) return;
+      try {
+        if (wakeLockSentinel) {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+        }
+      } catch (e) {}
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && (breathRunning || massageRunning)) {
+        requestKeepAwake();
+      }
+    });
+
+    // Suoni dolci di fine ciclo / fine conto alla rovescia
+    function ensureAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playBreathCycleChime() {
+      try {
+        const ctx = ensureAudioCtx();
+        const now = ctx.currentTime;
+        [523.25, 659.25].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.22);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.22);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.22 + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.22 + 1.2);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + idx * 0.22);
+          osc.stop(now + idx * 0.22 + 1.25);
+        });
+      } catch (e) {}
+    }
+
+    function playCountdownDoneChime() {
+      try {
+        const ctx = ensureAudioCtx();
+        const now = ctx.currentTime;
+        [392.0, 493.88, 587.33, 783.99].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.18);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.18 + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.18 + 1.5);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + idx * 0.18);
+          osc.stop(now + idx * 0.18 + 1.55);
+        });
+      } catch (e) {}
     }
 
     function switchRelaxMode(mode) {
@@ -1073,14 +1397,20 @@
     function toggleBreath() {
       const btn = document.getElementById('breath-toggle-btn');
       if (breathRunning) {
-        clearInterval(breathInterval); breathRunning = false; btn.textContent = 'Riprendi'; return;
+        clearInterval(breathInterval); breathRunning = false; btn.textContent = 'Riprendi';
+        releaseKeepAwakeIfIdle();
+        return;
       }
-      breathRunning = true; btn.textContent = 'Pausa'; applyBreathVisual();
+      breathRunning = true; btn.textContent = 'Pausa';
+      requestKeepAwake();
+      applyBreathVisual();
       breathInterval = setInterval(() => {
         breathSecLeft--;
         if (breathSecLeft <= 0) {
+          const completedCycle = breathPhaseIdx === BREATH_PHASES.length - 1;
           breathPhaseIdx = (breathPhaseIdx + 1) % BREATH_PHASES.length;
           breathSecLeft = 4;
+          if (completedCycle) playBreathCycleChime();
         }
         applyBreathVisual();
       }, 1000);
@@ -1093,6 +1423,7 @@
       document.getElementById('breath-phase').textContent = 'Pronta';
       document.getElementById('breath-counter').textContent = '4-4-4-4';
       document.getElementById('breath-toggle-btn').textContent = 'Inizia';
+      releaseKeepAwakeIfIdle();
     }
 
     let massageDuration = 120, massageRemaining = 120, massageInterval = null, massageRunning = false;
@@ -1113,26 +1444,32 @@
         b5.className = 'px-5 py-2 rounded-full text-xs font-semibold border transition bg-white text-espresso border-white shadow-sm';
         b2.className = 'px-5 py-2 rounded-full text-xs font-semibold border transition bg-white/45 text-espresso-soft border-white/70';
       }
+      releaseKeepAwakeIfIdle();
     }
     function toggleMassage() {
       const btn = document.getElementById('massage-toggle-btn');
       if (massageRunning) {
-        clearInterval(massageInterval); massageRunning = false; btn.textContent = 'Riprendi'; return;
+        clearInterval(massageInterval); massageRunning = false; btn.textContent = 'Riprendi';
+        releaseKeepAwakeIfIdle();
+        return;
       }
       if (massageRemaining <= 0) massageRemaining = massageDuration;
       massageRunning = true; btn.textContent = 'Pausa';
+      requestKeepAwake();
       massageInterval = setInterval(() => {
         massageRemaining--;
         document.getElementById('massage-display').textContent = formatMMSS(Math.max(0, massageRemaining));
         if (massageRemaining <= 0) {
           clearInterval(massageInterval); massageRunning = false; btn.textContent = 'Avvia';
+          playCountdownDoneChime();
+          releaseKeepAwakeIfIdle();
           showToast('Momento skincare completato!', '🌸');
         }
       }, 1000);
     }
     function resetMassage() { setMassageDuration(massageDuration); }
 
-    // Audio Relax offline (4 tracce distinte)
+    // Audio Relax migliorato (4 tracce distinte)
     let audioCtx = null, activeTrack = null, stopHandlers = [];
     function stopAudio() {
       stopHandlers.forEach(fn => { try { fn(); } catch {} });
@@ -1144,81 +1481,94 @@
       });
     }
 
-    function playNote(ctx, master, freq, duration, type = 'sine', peak = 0.22) {
+    function playSoftTone(ctx, master, freq, duration, type = 'sine', peak = 0.16, filterHz = 2200) {
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
       osc.type = type;
       osc.frequency.setValueAtTime(freq, now);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(filterHz, now);
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(peak, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(peak, now + 0.18);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-      osc.connect(gain);
-      gain.connect(master);
+      osc.connect(filter); filter.connect(gain); gain.connect(master);
       osc.start(now);
-      osc.stop(now + duration + 0.05);
+      osc.stop(now + duration + 0.08);
     }
 
     function toggleTrack(idx) {
       if (activeTrack === idx) return stopAudio();
       stopAudio();
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-
-      const master = audioCtx.createGain();
-      master.gain.value = 0.22;
-      master.connect(audioCtx.destination);
+      const ctx = ensureAudioCtx();
+      const master = ctx.createGain();
+      master.gain.value = 0.24;
+      master.connect(ctx.destination);
 
       if (idx === 0) {
-        // 1. Notturno al Chiaro di Luna (arpeggio dolce in loop)
-        const notes = [261.63, 329.63, 392.0, 493.88, 523.25, 392.0, 329.63, 293.66];
+        // 1. Notturno di Cristallo: melodia dolce con ottava e filtro caldo
+        const phrase = [
+          { f: 261.63, d: 2.1 }, { f: 392.0, d: 2.0 }, { f: 493.88, d: 2.2 },
+          { f: 440.0, d: 2.1 }, { f: 329.63, d: 2.3 }, { f: 392.0, d: 2.4 }
+        ];
         let step = 0;
         const playStep = () => {
-          playNote(audioCtx, master, notes[step % notes.length], 1.35, 'triangle', 0.22);
+          const item = phrase[step % phrase.length];
+          playSoftTone(ctx, master, item.f, item.d, 'sine', 0.18, 1400);
+          playSoftTone(ctx, master, item.f * 2, item.d * 0.7, 'sine', 0.04, 1800);
           step++;
         };
         playStep();
-        const id = setInterval(playStep, 680);
+        const id = setInterval(playStep, 1250);
         stopHandlers.push(() => clearInterval(id));
       } else if (idx === 1) {
-        // 2. Breathing Pads (accordo avvolgente continuo)
-        const chords = [174.61, 220.0, 261.63];
-        chords.forEach(freq => {
-          const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-          osc.type = 'sine'; osc.frequency.value = freq; g.gain.value = 0.14;
-          osc.connect(g); g.connect(master); osc.start();
-          stopHandlers.push(() => osc.stop());
-        });
+        // 2. Velluto di Spa: progressione armonica lenta con LFO sul filtro
+        const chords = [
+          [174.61, 261.63, 329.63],
+          [196.0, 293.66, 392.0],
+          [220.0, 329.63, 440.0],
+          [174.61, 261.63, 349.23]
+        ];
+        let cIdx = 0;
+        const playChord = () => {
+          const chord = chords[cIdx % chords.length];
+          chord.forEach(freq => playSoftTone(ctx, master, freq, 4.4, 'triangle', 0.08, 950));
+          cIdx++;
+        };
+        playChord();
+        const id = setInterval(playChord, 3400);
+        stopHandlers.push(() => clearInterval(id));
       } else if (idx === 2) {
-        // 3. Campane Tibetane & Respiro (rintocchi armonici cadenzati)
+        // 3. Campane Tibetane & Respiro
         const bells = [432, 648, 576, 864];
         let step = 0;
         const ring = () => {
           const base = bells[step % bells.length];
-          playNote(audioCtx, master, base, 3.6, 'sine', 0.18);
-          playNote(audioCtx, master, base * 2, 2.2, 'sine', 0.06);
+          playSoftTone(ctx, master, base, 3.8, 'sine', 0.16, 2000);
+          playSoftTone(ctx, master, base * 1.5, 2.5, 'sine', 0.05, 2400);
           step++;
         };
         ring();
         const id = setInterval(ring, 2400);
         stopHandlers.push(() => clearInterval(id));
       } else {
-        // 4. Suoni della Foresta (brezza filtrata + lievi cinguettii)
-        const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
+        // 4. Suoni della Foresta
+        const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
         const out = buf.getChannelData(0);
         for (let i = 0; i < out.length; i++) out[i] = Math.random() * 2 - 1;
-        const noise = audioCtx.createBufferSource();
+        const noise = ctx.createBufferSource();
         noise.buffer = buf; noise.loop = true;
-        const filter = audioCtx.createBiquadFilter();
+        const filter = ctx.createBiquadFilter();
         filter.type = 'bandpass'; filter.frequency.value = 620; filter.Q.value = 0.75;
-        const windGain = audioCtx.createGain(); windGain.gain.value = 0.26;
+        const windGain = ctx.createGain(); windGain.gain.value = 0.24;
         noise.connect(filter); filter.connect(windGain); windGain.connect(master); noise.start();
         stopHandlers.push(() => noise.stop());
 
         const chirp = () => {
           if (Math.random() > 0.45) {
             const f = 1850 + Math.random() * 950;
-            playNote(audioCtx, master, f, 0.22, 'sine', 0.05);
+            playSoftTone(ctx, master, f, 0.28, 'sine', 0.04, 3200);
           }
         };
         const cid = setInterval(chirp, 1900);
@@ -1261,7 +1611,11 @@
           if (typeof parsed !== 'object' || parsed === null || typeof parsed.days !== 'object' || parsed.days === null) {
             throw new Error('Formato non valido');
           }
-          appState = { userName: typeof parsed.userName === 'string' ? parsed.userName : '', days: parsed.days };
+          appState = {
+            userName: typeof parsed.userName === 'string' ? parsed.userName : '',
+            loyaltyPoints: typeof parsed.loyaltyPoints === 'number' ? Math.max(0, parsed.loyaltyPoints) : 0,
+            days: parsed.days
+          };
           saveStore(); renderAllToday(); showToast('Backup ripristinato con successo!', '✅');
         } catch (err) {
           showToast('File non valido. Scegli un backup .json', '⚠️');
@@ -1276,8 +1630,8 @@
     function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
     function confirmResetAll() {
       localStorage.removeItem(STORAGE_KEY);
-      appState = { userName: '', days: {} };
-      closeResetModal(); renderAllToday(); showToast('Tutti i dati locali sono stati cancellati', '🫧');
+      appState = { userName: '', loyaltyPoints: 0, days: {} };
+      closeResetModal(); renderAllToday(); showToast('Dati e punti fedeltà cancellati', '⚠️');
     }
 
     let toastTimer = null;
