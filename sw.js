@@ -1,8 +1,9 @@
-const CACHE_NAME = 'vo-beauty-v8';
+const CACHE_NAME = 'vo-beauty-v9';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './valentina.png',
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
@@ -25,9 +26,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  // I brani passano direttamente dalla rete (Safari richiede risposte parziali)
   if (req.method !== 'GET' || req.url.endsWith('.mp3')) return;
-  // Prima la rete, così gli aggiornamenti arrivano; offline usa la copia salvata
   event.respondWith(
     fetch(req).then((res) => {
       if (res.ok || res.type === 'opaque') {

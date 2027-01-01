@@ -78,10 +78,10 @@
 
     .hydration-water-bg {
       background-image:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(226, 239, 236, 0.68) 100%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%238fa196' stroke-opacity='0.22' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M42 36h36l-4 52a6 6 0 0 1-6 5.6H52a6 6 0 0 1-6-5.6l-4-52z'/%3E%3Cpath d='M44.5 56c8-4 23 4 31-1'/%3E%3Cpath d='M60 18c-5 7-8 11-8 14a8 8 0 0 0 16 0c0-3-3-7-8-14z'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: cover, 120px 120px;
-      background-position: center, right 6px bottom -8px;
+        linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(206, 228, 223, 0.52) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='132' viewBox='0 0 132 132'%3E%3Cg fill='none' stroke='%234d6357' stroke-opacity='0.52' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M46 40h40l-4.5 57a6.5 6.5 0 0 1-6.5 6H57a6.5 6.5 0 0 1-6.5-6L46 40z'/%3E%3Cpath d='M48.5 62c9-5 25 5 35-1'/%3E%3Cpath d='M66 18c-6 8-9 12-9 15.5a9 9 0 0 0 18 0C75 30 72 26 66 18z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover, 132px 132px;
+      background-position: center, right 8px bottom -10px;
       background-repeat: no-repeat, no-repeat;
     }
 
@@ -212,21 +212,21 @@
       <section class="glass-card rounded-3xl p-5">
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <p class="text-xs text-espresso-soft capitalize" id="today-full-date"></p>
+            <p class="text-xs text-espresso-soft" id="today-full-date"></p>
             <h2 class="font-serif text-3xl font-semibold text-espresso mt-0.5 truncate" id="greeting-heading">
               Ciao ✨
             </h2>
           </div>
 
-          <!-- Icona Raccolta Fedeltà al centro tra Ciao e Percentuale -->
+          <!-- Icona Raccolta Fedeltà leggermente più grande con contorno marrone chiaro dorato -->
           <button onclick="openLoyaltyModal()" aria-label="Raccolta Fedeltà"
-            class="shrink-0 w-12 h-12 rounded-2xl bg-gradient-to-br from-white/95 to-cipria/80 border border-white shadow-md flex flex-col items-center justify-center active:scale-95 transition relative">
-            <svg class="w-5 h-5 text-[#9b6a5d]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            class="shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-white/95 to-cipria/80 border-2 border-[#c8a878] shadow-md flex flex-col items-center justify-center active:scale-95 transition relative">
+            <svg class="w-6 h-6 text-[#9b6a5d]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3c2.4 2.5 4 4.8 4 7a4 4 0 1 1-8 0c0-2.2 1.6-4.5 4-7z"/>
               <path d="M7 18h10"/>
               <path d="M9 21h6"/>
             </svg>
-            <span id="loyalty-badge-count" class="text-[9px] font-bold text-salvia-dark leading-none mt-0.5">0pt</span>
+            <span id="loyalty-badge-count" class="text-[10px] font-bold text-salvia-dark leading-none mt-0.5">0pt</span>
           </button>
 
           <div class="text-right shrink-0">
@@ -239,7 +239,8 @@
           <div class="w-full h-2.5 bg-white/70 rounded-full overflow-hidden p-[2px]">
             <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-[#dfb7ad] via-[#c79e96] to-[#8fa196] transition-all duration-500 ease-out" style="width: 0%;"></div>
           </div>
-          <p id="progress-caption" class="text-[11px] text-espresso-soft mt-1.5">Inizia la tua routine di cura e benessere.</p>
+          <p id="progress-caption" class="text-[11px] text-espresso-soft mt-1.5 font-medium">Inizia la tua routine di cura e benessere.</p>
+          <p class="text-[11px] text-espresso-soft/85 mt-0.5 leading-snug">Tenere traccia di ciascun passaggio per migliorare il proprio aspetto.</p>
         </div>
 
         <div class="mt-4 rounded-2xl bg-white/55 border border-white/80 p-3.5 flex items-start gap-3">
@@ -331,7 +332,7 @@
         <button onclick="toggleAccordion('acc-benessere')" class="w-full flex items-center justify-between text-left">
           <div class="flex items-center gap-2.5">
             <h3 class="font-serif text-xl font-semibold text-espresso">Benessere &amp; Mindful</h3>
-            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-salvia/20 text-salvia-dark font-medium" id="mindful-count">0/3</span>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-salvia/20 text-salvia-dark font-medium" id="mindful-count">0/4</span>
           </div>
           <span class="accordion-arrow w-8 h-8 rounded-full bg-white/60 border border-white flex items-center justify-center text-espresso-soft text-xs">▼</span>
         </button>
@@ -355,14 +356,14 @@
         <h2 class="font-serif text-3xl font-semibold text-espresso">Spazio Relax</h2>
         <p class="text-xs text-espresso-soft mt-1">Prenditi qualche minuto solo per te.</p>
 
-        <div class="grid grid-cols-2 gap-1.5 bg-white/45 p-1.5 rounded-2xl mt-5 border border-white/70">
+        <div class="grid grid-cols-2 gap-3 mt-5">
           <button id="mode-btn-breath" onclick="switchRelaxMode('breath')"
-            class="rounded-xl py-2 text-xs font-semibold transition bg-white text-espresso shadow-sm">
+            class="rounded-2xl py-2.5 px-3 text-xs font-semibold transition border border-white bg-white text-espresso shadow-md active:scale-95">
             Respirazione 4-4-4-4
           </button>
           <button id="mode-btn-massage" onclick="switchRelaxMode('massage')"
-            class="rounded-xl py-2 text-xs font-semibold transition text-espresso-soft">
-            Massaggio &amp; Crema
+            class="rounded-2xl py-2.5 px-3 text-xs font-semibold transition border border-white/75 bg-white/45 text-espresso-soft active:scale-95">
+            Crema &amp; Massaggio
           </button>
         </div>
 
@@ -394,18 +395,18 @@
 
         <div id="relax-massage-panel" class="hidden mt-8 mb-4 flex flex-col items-center">
           <div class="flex gap-2.5 mb-6">
-            <button id="preset-1m" onclick="setMassageDuration(60)"
+            <button id="preset-30s" onclick="setMassageDuration(30)"
               class="px-5 py-2 rounded-full text-xs font-semibold border transition bg-white text-espresso border-white shadow-sm">
-              1 min • Crema
+              30 sec • Crema
             </button>
-            <button id="preset-4m" onclick="setMassageDuration(240)"
+            <button id="preset-1m" onclick="setMassageDuration(60)"
               class="px-5 py-2 rounded-full text-xs font-semibold border transition bg-white/45 text-espresso-soft border-white/70">
-              4 min • Massaggio
+              1 min • Massaggio
             </button>
           </div>
 
           <div class="w-48 h-48 rounded-full bg-white/60 border-4 border-white shadow-inner flex flex-col items-center justify-center relative">
-            <span id="massage-display" class="font-serif text-5xl font-semibold text-espresso tracking-wider">01:00</span>
+            <span id="massage-display" class="font-serif text-5xl font-semibold text-espresso tracking-wider">00:30</span>
             <span id="massage-label" class="text-[11px] uppercase tracking-widest text-salvia-dark mt-1">Applicazione Crema</span>
           </div>
 
@@ -458,6 +459,63 @@
           <span class="play-icon text-salvia-dark font-bold text-sm">▶</span>
         </button>
       </section>
+
+      <!-- Guida visiva ai passaggi per un massaggio corretto -->
+      <section class="glass-card rounded-3xl p-5">
+        <h3 class="font-serif text-xl font-semibold text-espresso">Passaggi per un Massaggio Corretto</h3>
+        <p class="text-[11px] text-espresso-soft mt-0.5 mb-3.5">Segui la direzione delle frecce con pressioni dolci e costanti.</p>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-white/65 border border-white/85 p-3 text-center">
+            <svg viewBox="0 0 100 108" class="w-20 h-22 mx-auto mb-2" fill="none" aria-hidden="true">
+              <ellipse cx="50" cy="54" rx="28" ry="37" fill="#fbf3ee" stroke="#c8a898" stroke-width="1.8"/>
+              <path d="M36 47c2.5-2 6-2 8.5 0M55.5 47c2.5-2 6-2 8.5 0" stroke="#73655f" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M50 51v10c-2 1.5 2 1.5 4 0" stroke="#c8a898" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M43 72c4 3 10 3 14 0" stroke="#cfa499" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M47 34H30M34 30l-4 4 4 4" stroke="#5e7066" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M53 34h17M66 30l4 4-4 4" stroke="#5e7066" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="text-xs font-semibold text-espresso">1. Fronte</p>
+            <p class="text-[10px] text-espresso-soft mt-0.5">Dal centro verso le tempie</p>
+          </div>
+          <div class="rounded-2xl bg-white/65 border border-white/85 p-3 text-center">
+            <svg viewBox="0 0 100 108" class="w-20 h-22 mx-auto mb-2" fill="none" aria-hidden="true">
+              <ellipse cx="50" cy="54" rx="28" ry="37" fill="#fbf3ee" stroke="#c8a898" stroke-width="1.8"/>
+              <path d="M36 47c2.5-2 6-2 8.5 0M55.5 47c2.5-2 6-2 8.5 0" stroke="#73655f" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M50 51v10c-2 1.5 2 1.5 4 0" stroke="#c8a898" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M43 72c4 3 10 3 14 0" stroke="#cfa499" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M46 54c-4 3-11 2-14-3M31 54l1-4 4 1" stroke="#5e7066" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M54 54c4 3 11 2 14-3M69 54l-1-4-4 1" stroke="#5e7066" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="text-xs font-semibold text-espresso">2. Contorno Occhi</p>
+            <p class="text-[10px] text-espresso-soft mt-0.5">Picchietta verso l'esterno</p>
+          </div>
+          <div class="rounded-2xl bg-white/65 border border-white/85 p-3 text-center">
+            <svg viewBox="0 0 100 108" class="w-20 h-22 mx-auto mb-2" fill="none" aria-hidden="true">
+              <ellipse cx="50" cy="54" rx="28" ry="37" fill="#fbf3ee" stroke="#c8a898" stroke-width="1.8"/>
+              <path d="M36 47c2.5-2 6-2 8.5 0M55.5 47c2.5-2 6-2 8.5 0" stroke="#73655f" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M50 51v10c-2 1.5 2 1.5 4 0" stroke="#c8a898" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M43 72c4 3 10 3 14 0" stroke="#cfa499" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M42 66L28 57M29 61l-1-4 4-1" stroke="#9b6a5d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M58 66l14-9M71 61l1-4-4-1" stroke="#9b6a5d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="text-xs font-semibold text-espresso">3. Zigomi</p>
+            <p class="text-[10px] text-espresso-soft mt-0.5">Dal naso verso le orecchie</p>
+          </div>
+          <div class="rounded-2xl bg-white/65 border border-white/85 p-3 text-center">
+            <svg viewBox="0 0 100 108" class="w-20 h-22 mx-auto mb-2" fill="none" aria-hidden="true">
+              <path d="M39 84v16M61 84v16" stroke="#c8a898" stroke-width="1.8" stroke-linecap="round"/>
+              <ellipse cx="50" cy="50" rx="26" ry="34" fill="#fbf3ee" stroke="#c8a898" stroke-width="1.8"/>
+              <path d="M37 44c2.5-2 5.5-2 8 0M55 44c2.5-2 5.5-2 8 0" stroke="#73655f" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M43 66c4 3 10 3 14 0" stroke="#cfa499" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M48 77L32 69M33 73l-1-4 4-1" stroke="#5e7066" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M52 77l16-8M67 73l1-4-4-1" stroke="#5e7066" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M50 98V86M46 90l4-4 4 4" stroke="#9b6a5d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="text-xs font-semibold text-espresso">4. Mandibola &amp; Collo</p>
+            <p class="text-[10px] text-espresso-soft mt-0.5">Dal basso verso l'alto</p>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- =========================================================
@@ -465,7 +523,16 @@
     ========================================================== -->
     <main id="tab-prenota" class="tab-panel space-y-4">
       <section class="glass-card rounded-3xl p-5">
-        <h2 class="font-serif text-3xl font-semibold text-espresso">Prenota</h2>
+        <div class="flex items-center gap-2.5">
+          <span class="w-10 h-10 rounded-2xl bg-cipria/75 border border-white flex items-center justify-center text-[#9b6a5d] shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3.5" y="5" width="17" height="15.5" rx="3"/>
+              <path stroke-linecap="round" d="M8 3v4M16 3v4M3.5 10h17"/>
+              <circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <h2 class="font-serif text-3xl font-semibold text-espresso">Prenota</h2>
+        </div>
         <p class="text-xs text-espresso-soft mt-1">Trattamenti viso, corpo e consulenze personalizzate su appuntamento.</p>
 
         <!-- Studio Milano -->
@@ -600,7 +667,16 @@
     <main id="tab-statistiche" class="tab-panel space-y-4">
       <section class="glass-card rounded-3xl p-5 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="font-serif text-xl font-semibold text-espresso">Raccolta Fedeltà</h3>
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-white/95 to-cipria/80 border border-[#c8a878] flex items-center justify-center shadow-sm">
+              <svg class="w-4 h-4 text-[#9b6a5d]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3c2.4 2.5 4 4.8 4 7a4 4 0 1 1-8 0c0-2.2 1.6-4.5 4-7z"/>
+                <path d="M7 18h10"/>
+                <path d="M9 21h6"/>
+              </svg>
+            </span>
+            <h3 class="font-serif text-xl font-semibold text-espresso">Raccolta Fedeltà</h3>
+          </div>
           <button onclick="openLoyaltyModal()" class="text-xs font-semibold text-salvia-dark underline underline-offset-4">Inserisci codice</button>
         </div>
         <div class="rounded-2xl bg-white/60 border border-white/85 p-4 flex items-center justify-between">
@@ -646,7 +722,7 @@
         </div>
       </section>
       <section class="glass-card rounded-3xl p-5">
-        <h3 class="font-serif text-xl font-semibold text-espresso mb-2">Ripartizione attività</h3><div class="max-w-[260px] mx-auto"><canvas id="pieChart"></canvas></div></section>
+        <h3 class="font-serif text-xl font-semibold text-espresso mb-2">Ripartizione attività</h3><div class="max-w-[260px] mx-auto"><canvas id="pieChart"></canvas><p id="pie-empty-note" class="hidden text-center text-[11px] text-espresso-soft mt-2">Nessuna attività registrata ancora.</p></div></section>
       <section class="glass-card rounded-3xl p-5">
         <h3 class="font-serif text-xl font-semibold text-espresso mb-2">Andamento</h3>
         <div class="flex gap-2 mb-3 text-xs">
@@ -724,9 +800,18 @@
         </div>
       </section>
 
-      <footer class="text-right pr-2 pt-1">
-        <p class="text-xs italic text-espresso-soft font-medium">da una idea di Valentina Ortese</p>
-        <p class="text-[11px] text-espresso-soft/80">Ver. 1.0</p>
+      <footer class="flex flex-col items-end pr-2 pt-1">
+        <div class="flex items-center gap-3">
+          <div class="p-[2.5px] rounded-full bg-gradient-to-br from-[#c8a878] via-[#e3b1a3] to-[#8fa196] shadow-md shrink-0">
+            <div class="p-[2px] rounded-full bg-white">
+              <img src="./valentina.png" alt="Valentina Ortese" class="w-12 h-12 rounded-full object-cover object-top" />
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="text-xs italic text-espresso-soft font-medium">da una idea di Valentina Ortese</p>
+            <p class="text-[11px] text-espresso-soft/80">Ver. 1.2</p>
+          </div>
+        </div>
       </footer>
     </main>
 
@@ -755,7 +840,7 @@
           <rect x="3.5" y="5" width="17" height="15.5" rx="3"/>
           <path stroke-linecap="round" d="M8 3v4M16 3v4M3.5 10h17"/>
         </svg>
-        <span class="text-[10px] font-medium">Prenota</span>
+        <span class="text-[10px] font-medium text-[#b07d74]">Prenota</span>
       </button>
 
       <button onclick="switchTab('statistiche')" id="nav-statistiche" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-espresso-soft transition">
@@ -879,6 +964,7 @@
       { key: 'stretching', label: 'Stretching / Attività fisica', desc: 'Anche 10 minuti fanno la differenza', icon: '🧘‍♀️' },
       { key: 'reading', label: 'Momento di lettura', desc: 'Qualche pagina solo per te', icon: '📖' },
       { key: 'music', label: 'Musica', desc: 'Stacca la mente e respira', icon: '🎧' },
+      { key: 'positiveThought', label: 'Pensiero positivo', desc: 'Coltiva gratitudine e luce interiore', icon: '🌞' },
     ];
 
     const MOOD_ITEMS = [
@@ -952,7 +1038,8 @@
 
     function renderDatesAndTip() {
       const now = new Date();
-      document.getElementById('today-full-date').textContent = now.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+      const formattedDate = now.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }).toLowerCase();
+      document.getElementById('today-full-date').textContent = formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
       const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
       document.getElementById('daily-tip').textContent = DAILY_TIPS[dayOfYear % DAILY_TIPS.length];
     }
@@ -1133,7 +1220,7 @@
         (Math.min(day.water, 8) >= 4 ? 1 : 0) +
         (day.meal ? 1 : 0) +
         (day.mood ? 1 : 0);
-      const pct = Math.round((total / 10) * 100);
+      const pct = Math.round((total / 11) * 100);
 
       document.getElementById('progress-percent').textContent = `${pct}%`;
       document.getElementById('progress-bar').style.width = `${pct}%`;
@@ -1159,10 +1246,35 @@
       const all = Object.entries(appState.days || {});
       const sum = (list, k) => list.reduce((t, [, d]) => t + METRICS[k](d), 0);
       const colors = ['#cfa499', '#8fa392', '#9cc3cf', '#d9c3a5'];
+      const pieData = ['skin', 'mind', 'water', 'meal'].map(k => sum(all, k));
+      const pieTotal = pieData.reduce((a, b) => a + b, 0);
+      const pieEmptyNote = document.getElementById('pie-empty-note');
       if (pie) pie.destroy();
-      pie = new Chart(document.getElementById('pieChart'), { type: 'pie', data: {
-        labels: ['Skincare', 'Benessere', 'Acqua', 'Pasti sani'],
-        datasets: [{ data: ['skin', 'mind', 'water', 'meal'].map(k => sum(all, k)), backgroundColor: colors }] } });
+      if (pieTotal === 0) {
+        if (pieEmptyNote) pieEmptyNote.classList.remove('hidden');
+        pie = new Chart(document.getElementById('pieChart'), {
+          type: 'pie',
+          data: {
+            labels: ['Nessun dato'],
+            datasets: [{
+              data: [1],
+              backgroundColor: ['rgba(235, 224, 214, 0.7)'],
+              borderColor: ['rgba(143, 161, 150, 0.45)'],
+              borderWidth: 1.5
+            }]
+          },
+          options: { plugins: { legend: { display: false }, tooltip: { enabled: false } } }
+        });
+      } else {
+        if (pieEmptyNote) pieEmptyNote.classList.add('hidden');
+        pie = new Chart(document.getElementById('pieChart'), {
+          type: 'pie',
+          data: {
+            labels: ['Skincare', 'Benessere', 'Acqua', 'Pasti sani'],
+            datasets: [{ data: pieData, backgroundColor: colors }]
+          }
+        });
+      }
       const k = document.getElementById('bar-item').value, month = document.getElementById('bar-mode').value === 'month';
       const labels = [], values = [], now = new Date();
       for (let n = month ? 5 : 6; n >= 0; n--) {
@@ -1395,17 +1507,19 @@
       const massagePanel = document.getElementById('relax-massage-panel');
       const btnBreath = document.getElementById('mode-btn-breath');
       const btnMassage = document.getElementById('mode-btn-massage');
+      const activeClass = 'rounded-2xl py-2.5 px-3 text-xs font-semibold transition border border-white bg-white text-espresso shadow-md active:scale-95';
+      const inactiveClass = 'rounded-2xl py-2.5 px-3 text-xs font-semibold transition border border-white/75 bg-white/45 text-espresso-soft active:scale-95';
 
       if (mode === 'breath') {
         breathPanel.classList.remove('hidden');
         massagePanel.classList.add('hidden');
-        btnBreath.className = 'rounded-xl py-2 text-xs font-semibold transition bg-white text-espresso shadow-sm';
-        btnMassage.className = 'rounded-xl py-2 text-xs font-semibold transition text-espresso-soft';
+        btnBreath.className = activeClass;
+        btnMassage.className = inactiveClass;
       } else {
         breathPanel.classList.add('hidden');
         massagePanel.classList.remove('hidden');
-        btnMassage.className = 'rounded-xl py-2 text-xs font-semibold transition bg-white text-espresso shadow-sm';
-        btnBreath.className = 'rounded-xl py-2 text-xs font-semibold transition text-espresso-soft';
+        btnMassage.className = activeClass;
+        btnBreath.className = inactiveClass;
       }
     }
 
@@ -1415,7 +1529,7 @@
       { label: 'Espira', scale: 0.92, color: '#f3ddd6' },
       { label: 'Pausa', scale: 0.92, color: '#ebe0d6' }
     ];
-    let breathInterval = null, breathRunning = false, breathPhaseIdx = 0, breathSecLeft = 4, breathCycles = 0;
+    let breathInterval = null, breathCountdownInterval = null, breathRunning = false, breathCountingDown = false, breathPhaseIdx = 0, breathSecLeft = 4, breathCycles = 0;
 
     function applyBreathVisual() {
       const p = BREATH_PHASES[breathPhaseIdx];
@@ -1426,16 +1540,8 @@
       circle.style.backgroundColor = p.color;
     }
 
-    function toggleBreath() {
-      const btn = document.getElementById('breath-toggle-btn');
-      if (breathRunning) {
-        clearInterval(breathInterval); breathRunning = false; btn.textContent = 'Riprendi';
-        releaseKeepAwakeIfIdle();
-        return;
-      }
-      ensureAudioCtx();
-      breathRunning = true; btn.textContent = 'Pausa';
-      requestKeepAwake();
+    function startBreathCycle() {
+      breathRunning = true;
       applyBreathVisual();
       breathInterval = setInterval(() => {
         breathSecLeft--;
@@ -1458,9 +1564,49 @@
       }, 1000);
     }
 
+    function toggleBreath() {
+      const btn = document.getElementById('breath-toggle-btn');
+      if (breathCountingDown) {
+        clearInterval(breathCountdownInterval); breathCountingDown = false; btn.textContent = 'Inizia';
+        document.getElementById('breath-phase').textContent = 'Pronta';
+        document.getElementById('breath-counter').textContent = '4-4-4-4';
+        releaseKeepAwakeIfIdle();
+        return;
+      }
+      if (breathRunning) {
+        clearInterval(breathInterval); breathRunning = false; btn.textContent = 'Riprendi';
+        releaseKeepAwakeIfIdle();
+        return;
+      }
+      ensureAudioCtx();
+      requestKeepAwake();
+      if (breathPhaseIdx === 0 && breathSecLeft === 4 && breathCycles === 0 && btn.textContent === 'Inizia') {
+        let count = 3;
+        breathCountingDown = true;
+        btn.textContent = 'Annulla';
+        document.getElementById('breath-phase').textContent = count;
+        document.getElementById('breath-counter').textContent = 'Preparati...';
+        breathCountdownInterval = setInterval(() => {
+          count--;
+          if (count > 0) {
+            document.getElementById('breath-phase').textContent = count;
+          } else {
+            clearInterval(breathCountdownInterval);
+            breathCountingDown = false;
+            btn.textContent = 'Pausa';
+            startBreathCycle();
+          }
+        }, 1000);
+      } else {
+        btn.textContent = 'Pausa';
+        startBreathCycle();
+      }
+    }
+
     function resetBreath() {
       clearInterval(breathInterval);
-      breathRunning = false; breathPhaseIdx = 0; breathSecLeft = 4; breathCycles = 0;
+      clearInterval(breathCountdownInterval);
+      breathRunning = false; breathCountingDown = false; breathPhaseIdx = 0; breathSecLeft = 4; breathCycles = 0;
       document.getElementById('breath-circle').style.transform = 'scale(1)';
       document.getElementById('breath-phase').textContent = 'Pronta';
       document.getElementById('breath-counter').textContent = '4-4-4-4';
@@ -1468,7 +1614,7 @@
       releaseKeepAwakeIfIdle();
     }
 
-    let massageDuration = 60, massageRemaining = 60, massageInterval = null, massageRunning = false;
+    let massageDuration = 30, massageRemaining = 30, massageInterval = null, massageRunning = false;
     function formatMMSS(sec) {
       return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
     }
@@ -1476,15 +1622,15 @@
       clearInterval(massageInterval); massageRunning = false;
       massageDuration = seconds; massageRemaining = seconds;
       document.getElementById('massage-display').textContent = formatMMSS(seconds);
-      document.getElementById('massage-label').textContent = seconds === 60 ? 'Applicazione Crema' : 'Massaggio Viso';
+      document.getElementById('massage-label').textContent = seconds === 30 ? 'Applicazione Crema' : 'Massaggio Viso';
       document.getElementById('massage-toggle-btn').textContent = 'Avvia';
-      const b2 = document.getElementById('preset-1m'), b5 = document.getElementById('preset-4m');
-      if (seconds === 60) {
-        b2.className = 'px-5 py-2 rounded-full text-xs font-semibold border transition bg-white text-espresso border-white shadow-sm';
-        b5.className = 'px-5 py-2 rounded-full text-xs font-semibold border transition bg-white/45 text-espresso-soft border-white/70';
+      const b30 = document.getElementById('preset-30s'), b60 = document.getElementById('preset-1m');
+      if (seconds === 30) {
+        b30.className = 'px-5 py-2 rounded-full text-xs font-semibold border transition bg-white text-espresso border-white shadow-sm';
+        b60.className = 'px-5 py-2 rounded-full text-xs font-semibold border transition bg-white/45 text-espresso-soft border-white/70';
       } else {
-        b5.className = 'px-5 py-2 rounded-full text-xs font-semibold border transition bg-white text-espresso border-white shadow-sm';
-        b2.className = 'px-5 py-2 rounded-full text-xs font-semibold border transition bg-white/45 text-espresso-soft border-white/70';
+        b60.className = 'px-5 py-2 rounded-full text-xs font-semibold border transition bg-white text-espresso border-white shadow-sm';
+        b30.className = 'px-5 py-2 rounded-full text-xs font-semibold border transition bg-white/45 text-espresso-soft border-white/70';
       }
       releaseKeepAwakeIfIdle();
     }
@@ -1504,7 +1650,7 @@
         document.getElementById('massage-display').textContent = formatMMSS(Math.max(0, massageRemaining));
         if (massageRemaining <= 0) {
           clearInterval(massageInterval); massageRunning = false; btn.textContent = 'Avvia';
-          (massageDuration === 60 ? playCountdownDoneChime : playMassageDoneChime)();
+          (massageDuration === 30 ? playCountdownDoneChime : playMassageDoneChime)();
           releaseKeepAwakeIfIdle();
           showToast('Momento skincare completato!', '🌸');
         }
