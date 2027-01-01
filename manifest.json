@@ -1,0 +1,26 @@
+{
+  "name": "Valentina Ortese Beauty",
+  "short_name": "Ortese Beauty",
+  "description": "Diario skincare, relax, idratazione e contatti per le clienti di Valentina Ortese.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6efe9",
+  "theme_color": "#c99b8c",
+  "lang": "it-IT",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
