@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ortese-v4';
+const CACHE_NAME = 'ortese-v5';
 const ASSETS = [
   './',
   './index.html',

@@ -68,6 +68,34 @@
       box-shadow: 0 10px 30px -10px rgba(71, 60, 56, 0.08);
     }
 
+    .glass-hero-brand {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(243, 221, 214, 0.56) 52%, rgba(199, 214, 204, 0.46) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 16px 36px -14px rgba(102, 76, 67, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .brand-gradient-text {
+      background: linear-gradient(120deg, #473c38 0%, #9b6a5d 45%, #566b5f 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(155, 106, 93, 0.16));
+    }
+
+    .botanical-corner {
+      position: absolute;
+      top: -10px;
+      right: -8px;
+      width: 148px;
+      height: 112px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.74;
+      filter: drop-shadow(0 6px 14px rgba(94, 112, 102, 0.12));
+    }
+
     .glass-pill {
       background: rgba(255, 255, 255, 0.5);
       backdrop-filter: blur(12px);
@@ -129,45 +157,64 @@
       cursor: pointer;
     }
 
-    .accordion-content {
-      display: none;
-    }
+    .accordion-content { display: none; }
     .accordion-open .accordion-content {
       display: block;
       animation: fadeSlide 0.25s ease;
     }
-    .accordion-arrow {
-      transition: transform 0.25s ease;
-    }
-    .accordion-open .accordion-arrow {
-      transform: rotate(180deg);
-    }
+    .accordion-arrow { transition: transform 0.25s ease; }
+    .accordion-open .accordion-arrow { transform: rotate(180deg); }
 
-    .safe-pb {
-      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
-    }
-    .nav-safe-pb {
-      padding-bottom: calc(0.6rem + env(safe-area-inset-bottom));
-    }
+    .safe-pb { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+    .nav-safe-pb { padding-bottom: calc(0.6rem + env(safe-area-inset-bottom)); }
 
-    #toast {
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
+    #toast { transition: opacity 0.3s ease, transform 0.3s ease; }
   </style>
 </head>
 <body class="antialiased selection:bg-cipria selection:text-espresso">
 
   <div class="mx-auto w-full max-w-md min-h-screen px-4 pt-5 safe-pb relative">
 
-    <!-- HEADER SUPERIORE -->
-    <header class="flex items-center justify-between mb-5">
-      <div>
-        <p class="text-[10px] uppercase tracking-[0.26em] text-espresso-soft font-semibold">Valentina Ortese</p>
-        <h1 class="font-serif text-2xl font-semibold text-espresso leading-tight tracking-wide">Beauty &amp; Relax</h1>
-      </div>
-      <div class="glass-pill rounded-full px-3.5 py-1.5 flex items-center gap-2 shadow-sm">
-        <span class="w-2 h-2 rounded-full bg-salvia animate-pulse"></span>
-        <span id="header-date-short" class="text-xs font-medium text-espresso-soft">Oggi</span>
+    <!-- HEADER SUPERIORE ENFATIZZATO CON DISEGNO BOTANICO -->
+    <header class="glass-hero-brand rounded-3xl px-4 py-4 mb-5 relative overflow-hidden">
+      <svg class="botanical-corner" viewBox="0 0 180 135" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="leafSage" x1="20" y1="10" x2="165" y2="120" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8fa196" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#5e7066" stop-opacity="0.38"/>
+          </linearGradient>
+          <linearGradient id="leafRose" x1="60" y1="0" x2="175" y2="95" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#dfb7ad" stop-opacity="0.78"/>
+            <stop offset="100%" stop-color="#c79e96" stop-opacity="0.28"/>
+          </linearGradient>
+        </defs>
+        <path d="M72 -8C76 54 118 96 186 102" stroke="url(#leafRose)" stroke-width="1.3" stroke-dasharray="3 4"/>
+        <path d="M98 -12C102 42 136 74 190 78" stroke="url(#leafSage)" stroke-width="1.1"/>
+        <path d="M168 118C136 88 112 52 96 6" stroke="#5e7066" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/>
+        <path d="M126 62C107 57 93 64 85 77C102 80 117 75 126 62Z" fill="url(#leafSage)"/>
+        <path d="M108 32C90 26 76 33 69 45C85 49 99 44 108 32Z" fill="url(#leafRose)"/>
+        <path d="M138 74C154 66 168 71 177 82C162 89 148 86 138 74Z" fill="url(#leafRose)"/>
+        <path d="M119 44C135 36 148 41 157 52C142 59 129 56 119 44Z" fill="url(#leafSage)"/>
+        <path d="M103 18C116 11 127 15 135 24C123 30 112 28 103 18Z" fill="url(#leafSage)"/>
+        <circle cx="82" cy="18" r="2.2" fill="#c79e96" fill-opacity="0.75"/>
+        <circle cx="154" cy="24" r="1.8" fill="#8fa196" fill-opacity="0.7"/>
+        <circle cx="168" cy="56" r="2.5" fill="#dfb7ad" fill-opacity="0.75"/>
+      </svg>
+
+      <div class="relative z-10 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p class="font-serif italic text-[2rem] sm:text-[2.15rem] font-bold leading-none tracking-tight brand-gradient-text truncate">
+            Valentina Ortese
+          </p>
+          <div class="flex items-center gap-2 mt-1.5">
+            <span class="h-[2px] w-7 rounded-full bg-gradient-to-r from-[#c79e96] to-[#8fa196]"></span>
+            <h1 class="text-[11px] uppercase tracking-[0.26em] font-semibold text-espresso-soft">Beauty &amp; Relax</h1>
+          </div>
+        </div>
+        <div class="glass-pill rounded-full px-3.5 py-1.5 flex items-center gap-2 shadow-sm shrink-0">
+          <span class="w-2 h-2 rounded-full bg-salvia animate-pulse"></span>
+          <span id="header-date-short" class="text-xs font-medium text-espresso-soft">Oggi</span>
+        </div>
       </div>
     </header>
 
@@ -176,7 +223,6 @@
     ========================================================== -->
     <main id="tab-oggi" class="tab-panel active space-y-4">
 
-      <!-- Saluto e Consiglio del giorno -->
       <section class="glass-card rounded-3xl p-5">
         <div class="flex items-start justify-between gap-3">
           <div>
@@ -207,7 +253,6 @@
         </div>
       </section>
 
-      <!-- Sezione Skincare -->
       <section class="glass-card rounded-3xl p-5">
         <div class="flex items-center justify-between mb-3.5">
           <h3 class="font-serif text-xl font-semibold text-espresso">Skincare Quotidiana</h3>
@@ -216,7 +261,6 @@
         <div class="grid grid-cols-2 gap-2.5" id="skincare-grid"></div>
       </section>
 
-      <!-- Sezione Idratazione -->
       <section class="glass-card rounded-3xl p-5">
         <div class="flex items-center justify-between">
           <div>
@@ -237,7 +281,6 @@
         <div id="water-dots" class="flex justify-between gap-1.5 mt-4"></div>
       </section>
 
-      <!-- Sezione Alimentazione & Sonno (espandibile al tocco) -->
       <section class="glass-card rounded-3xl p-5" id="acc-alimentazione">
         <button onclick="toggleAccordion('acc-alimentazione')" class="w-full flex items-center justify-between text-left">
           <h3 class="font-serif text-xl font-semibold text-espresso">Alimentazione &amp; Sonno</h3>
@@ -283,7 +326,6 @@
         </div>
       </section>
 
-      <!-- Sezione Benessere & Mindful (espandibile al tocco) -->
       <section class="glass-card rounded-3xl p-5" id="acc-benessere">
         <button onclick="toggleAccordion('acc-benessere')" class="w-full flex items-center justify-between text-left">
           <div class="flex items-center gap-2.5">
@@ -295,7 +337,6 @@
         <div class="accordion-content mt-3.5 space-y-2.5" id="mindful-list"></div>
       </section>
 
-      <!-- Sezione Mood & Luminosità pelle -->
       <section class="glass-card rounded-3xl p-5">
         <h3 class="font-serif text-xl font-semibold text-espresso mb-1">Mood &amp; Luminosità Pelle</h3>
         <p class="text-[11px] text-espresso-soft mb-3">Come senti la tua pelle oggi? (Utile da condividere in cabina)</p>
@@ -305,7 +346,7 @@
     </main>
 
     <!-- =========================================================
-         SCHEDA 2: RELAX (Timer + 3 Brani & Foresta)
+         SCHEDA 2: RELAX
     ========================================================== -->
     <main id="tab-relax" class="tab-panel space-y-4">
       <section class="glass-card rounded-3xl p-5 text-center">
@@ -383,7 +424,7 @@
         </div>
       </section>
 
-      <!-- Sezione Audio Relax (3 brani + suoni della foresta) -->
+      <!-- 3 Brani diversi + Suoni della Foresta -->
       <section class="glass-card rounded-3xl p-5 space-y-2.5">
         <div class="flex items-center justify-between mb-1">
           <h3 class="font-serif text-xl font-semibold text-espresso">Suoni &amp; Brani Relax</h3>
@@ -395,8 +436,8 @@
           <div class="flex items-center gap-3">
             <span class="w-9 h-9 rounded-xl bg-cipria/70 flex items-center justify-center text-base">🎹</span>
             <div class="text-left">
-              <p class="text-xs font-semibold text-espresso">Alba di Seta</p>
-              <p class="text-[10px] text-espresso-soft">Armonia morbida e lenta</p>
+              <p class="text-xs font-semibold text-espresso">Notturno al Chiaro di Luna</p>
+              <p class="text-[10px] text-espresso-soft">Arpeggio dolce in loop</p>
             </div>
           </div>
           <span class="play-icon text-salvia-dark font-bold text-sm">▶</span>
@@ -417,10 +458,10 @@
         <button onclick="toggleTrack(2)" data-track="2"
           class="track-btn w-full flex items-center justify-between p-3.5 rounded-2xl bg-white/60 border border-white/85 transition active:scale-[0.98]">
           <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-cipria/50 flex items-center justify-center text-base">✨</span>
+            <span class="w-9 h-9 rounded-xl bg-cipria/50 flex items-center justify-center text-base">🔔</span>
             <div class="text-left">
-              <p class="text-xs font-semibold text-espresso">Onda Calda 432Hz</p>
-              <p class="text-[10px] text-espresso-soft">Riequilibrio e distensione</p>
+              <p class="text-xs font-semibold text-espresso">Campane Tibetane &amp; Respiro</p>
+              <p class="text-[10px] text-espresso-soft">Rintocchi armonici cadenzati</p>
             </div>
           </div>
           <span class="play-icon text-salvia-dark font-bold text-sm">▶</span>
@@ -441,33 +482,112 @@
     </main>
 
     <!-- =========================================================
-         SCHEDA 3: STUDI (Contatti & Appuntamenti)
+         SCHEDA 3: STUDI
     ========================================================== -->
     <main id="tab-studi" class="tab-panel space-y-4">
       <section class="glass-card rounded-3xl p-5">
         <h2 class="font-serif text-3xl font-semibold text-espresso">I Miei Studi</h2>
         <p class="text-xs text-espresso-soft mt-1">Trattamenti viso, corpo e consulenze personalizzate su appuntamento.</p>
 
+        <!-- Studio Milano -->
         <div class="mt-5 rounded-2xl bg-white/60 border border-white/85 p-4">
-          <h3 class="font-serif text-2xl font-semibold text-espresso">Studio Milano</h3>
-        </div>
-
-        <div class="mt-3 rounded-2xl bg-white/60 border border-white/85 p-4">
-          <h3 class="font-serif text-2xl font-semibold text-espresso">Studio Buccinasco</h3>
-        </div>
-
-        <div class="mt-4">
-          <a href="https://wa.me/393534245047?text=Ciao%20Valentina%2C%20vorrei%20prenotare%20un%20appuntamento."
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif text-2xl font-semibold text-espresso">Studio Milano</h3>
+            <div class="flex items-center gap-2">
+              <a href="https://www.google.com/maps/search/?api=1&query=Milano+Valentina+Ortese"
+                 target="_blank" rel="noopener" aria-label="Indicazioni Google Maps Studio Milano"
+                 class="w-9 h-9 rounded-xl bg-white/85 border border-white flex items-center justify-center shadow-sm active:scale-95 transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2.5C8.36 2.5 5.4 5.46 5.4 9.1c0 4.95 6.6 12.4 6.6 12.4s6.6-7.45 6.6-12.4c0-3.64-2.96-6.6-6.6-6.6z" fill="#ea4335"/>
+                  <circle cx="12" cy="9.1" r="2.5" fill="#fff"/>
+                </svg>
+              </a>
+              <a href="https://wa.me/393534245047?text=Ciao%20Valentina%2C%20vorrei%20prenotare%20un%20appuntamento%20allo%20studio%20di%20Milano."
+                 target="_blank" rel="noopener" aria-label="WhatsApp Studio Milano"
+                 class="w-9 h-9 rounded-xl bg-[#25d366] text-white flex items-center justify-center shadow-sm active:scale-95 transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <a href="https://wa.me/393534245047?text=Ciao%20Valentina%2C%20vorrei%20prenotare%20un%20appuntamento%20allo%20studio%20di%20Milano."
              target="_blank" rel="noopener"
-             class="w-full block text-center py-3 px-4 rounded-2xl bg-salvia text-white text-sm font-semibold shadow-sm active:scale-95 transition">
-            Prenota su WhatsApp · 353 4245047
+             class="inline-block mt-2 text-xs font-semibold text-salvia-dark underline underline-offset-4">
+            Prenota su WhatsApp
+          </a>
+        </div>
+
+        <!-- Studio Buccinasco -->
+        <div class="mt-3 rounded-2xl bg-white/60 border border-white/85 p-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif text-2xl font-semibold text-espresso">Studio Buccinasco</h3>
+            <div class="flex items-center gap-2">
+              <a href="https://www.google.com/maps/search/?api=1&query=Buccinasco+Valentina+Ortese"
+                 target="_blank" rel="noopener" aria-label="Indicazioni Google Maps Studio Buccinasco"
+                 class="w-9 h-9 rounded-xl bg-white/85 border border-white flex items-center justify-center shadow-sm active:scale-95 transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2.5C8.36 2.5 5.4 5.46 5.4 9.1c0 4.95 6.6 12.4 6.6 12.4s6.6-7.45 6.6-12.4c0-3.64-2.96-6.6-6.6-6.6z" fill="#ea4335"/>
+                  <circle cx="12" cy="9.1" r="2.5" fill="#fff"/>
+                </svg>
+              </a>
+              <a href="https://wa.me/393534245047?text=Ciao%20Valentina%2C%20vorrei%20prenotare%20un%20appuntamento%20allo%20studio%20di%20Buccinasco."
+                 target="_blank" rel="noopener" aria-label="WhatsApp Studio Buccinasco"
+                 class="w-9 h-9 rounded-xl bg-[#25d366] text-white flex items-center justify-center shadow-sm active:scale-95 transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <a href="https://wa.me/393534245047?text=Ciao%20Valentina%2C%20vorrei%20prenotare%20un%20appuntamento%20allo%20studio%20di%20Buccinasco."
+             target="_blank" rel="noopener"
+             class="inline-block mt-2 text-xs font-semibold text-[#9b6a5d] underline underline-offset-4">
+            Prenota su WhatsApp
+          </a>
+        </div>
+
+        <!-- Prenota telefonicamente -->
+        <div class="mt-4">
+          <a href="tel:+393534245047"
+             class="w-full py-3 px-4 rounded-2xl bg-salvia text-white text-sm font-semibold shadow-sm active:scale-95 transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>Prenota telefonicamente</span>
           </a>
         </div>
       </section>
 
-      <!-- Sito Web, Email & Instagram -->
+      <!-- Sequenza: Instagram, Mail, Sito -->
       <section class="glass-card rounded-3xl p-5 space-y-2.5">
         <h3 class="font-serif text-xl font-semibold text-espresso mb-2">Online &amp; Social</h3>
+
+        <a href="https://www.instagram.com/valentinaortese/" target="_blank" rel="noopener"
+           class="flex items-center justify-between p-3.5 rounded-2xl bg-white/65 border border-white/85 hover:bg-white/85 transition active:scale-[0.98]">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-sabbia flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f58529"/>
+                    <stop offset="35%" stop-color="#dd2a7b"/>
+                    <stop offset="70%" stop-color="#8134af"/>
+                    <stop offset="100%" stop-color="#515bd4"/>
+                  </linearGradient>
+                </defs>
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="url(#igGrad)" stroke-width="2.1"/>
+                <circle cx="12" cy="12" r="4.2" stroke="url(#igGrad)" stroke-width="2.1"/>
+                <circle cx="17.3" cy="6.7" r="1.2" fill="url(#igGrad)"/>
+              </svg>
+            </span>
+            <div>
+              <p class="text-xs font-semibold text-espresso">Instagram</p>
+              <p class="text-[11px] text-espresso-soft">Consigli quotidiani e novità</p>
+            </div>
+          </div>
+          <span class="text-espresso-soft text-sm">↗</span>
+        </a>
 
         <a href="mailto:info@valentinaortese.com"
            class="flex items-center justify-between p-3.5 rounded-2xl bg-white/65 border border-white/85 hover:bg-white/85 transition active:scale-[0.98]">
@@ -488,33 +608,6 @@
             <div>
               <p class="text-xs font-semibold text-espresso">Sito Ufficiale</p>
               <p class="text-[11px] text-espresso-soft">www.valentinaortese.com</p>
-            </div>
-          </div>
-          <span class="text-espresso-soft text-sm">↗</span>
-        </a>
-
-        <a href="https://www.instagram.com/valentinaortese/" target="_blank" rel="noopener"
-           class="flex items-center justify-between p-3.5 rounded-2xl bg-white/65 border border-white/85 hover:bg-white/85 transition active:scale-[0.98]">
-          <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-sabbia flex items-center justify-center">
-              <!-- Icona ufficiale Instagram SVG -->
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#f58529"/>
-                    <stop offset="35%" stop-color="#dd2a7b"/>
-                    <stop offset="70%" stop-color="#8134af"/>
-                    <stop offset="100%" stop-color="#515bd4"/>
-                  </linearGradient>
-                </defs>
-                <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="url(#igGrad)" stroke-width="2.1"/>
-                <circle cx="12" cy="12" r="4.2" stroke="url(#igGrad)" stroke-width="2.1"/>
-                <circle cx="17.3" cy="6.7" r="1.2" fill="url(#igGrad)"/>
-              </svg>
-            </span>
-            <div>
-              <p class="text-xs font-semibold text-espresso">Instagram</p>
-              <p class="text-[11px] text-espresso-soft">Consigli quotidiani e novità</p>
             </div>
           </div>
           <span class="text-espresso-soft text-sm">↗</span>
@@ -1039,44 +1132,97 @@
     }
     function resetMassage() { setMassageDuration(massageDuration); }
 
-    // Audio Relax offline (Web Audio API)
-    let audioCtx = null, activeTrack = null, stopNodes = [];
+    // Audio Relax offline (4 tracce distinte)
+    let audioCtx = null, activeTrack = null, stopHandlers = [];
     function stopAudio() {
-      stopNodes.forEach(fn => { try { fn(); } catch {} });
-      stopNodes = []; activeTrack = null;
+      stopHandlers.forEach(fn => { try { fn(); } catch {} });
+      stopHandlers = []; activeTrack = null;
       document.querySelectorAll('.track-btn').forEach(b => {
         b.classList.remove('bg-salvia/20', 'border-salvia/60');
         b.classList.add('bg-white/60', 'border-white/85');
         b.querySelector('.play-icon').textContent = '▶';
       });
     }
+
+    function playNote(ctx, master, freq, duration, type = 'sine', peak = 0.22) {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(peak, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(master);
+      osc.start(now);
+      osc.stop(now + duration + 0.05);
+    }
+
     function toggleTrack(idx) {
       if (activeTrack === idx) return stopAudio();
       stopAudio();
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
+
       const master = audioCtx.createGain();
-      master.gain.value = 0.14;
+      master.gain.value = 0.22;
       master.connect(audioCtx.destination);
 
-      if (idx < 3) {
-        const chords = [[174.61, 220, 261.63], [196, 246.94, 293.66], [216, 324, 432]][idx];
+      if (idx === 0) {
+        // 1. Notturno al Chiaro di Luna (arpeggio dolce in loop)
+        const notes = [261.63, 329.63, 392.0, 493.88, 523.25, 392.0, 329.63, 293.66];
+        let step = 0;
+        const playStep = () => {
+          playNote(audioCtx, master, notes[step % notes.length], 1.35, 'triangle', 0.22);
+          step++;
+        };
+        playStep();
+        const id = setInterval(playStep, 680);
+        stopHandlers.push(() => clearInterval(id));
+      } else if (idx === 1) {
+        // 2. Breathing Pads (accordo avvolgente continuo)
+        const chords = [174.61, 220.0, 261.63];
         chords.forEach(freq => {
           const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-          osc.type = 'sine'; osc.frequency.value = freq; g.gain.value = 0.25;
+          osc.type = 'sine'; osc.frequency.value = freq; g.gain.value = 0.14;
           osc.connect(g); g.connect(master); osc.start();
-          stopNodes.push(() => osc.stop());
+          stopHandlers.push(() => osc.stop());
         });
+      } else if (idx === 2) {
+        // 3. Campane Tibetane & Respiro (rintocchi armonici cadenzati)
+        const bells = [432, 648, 576, 864];
+        let step = 0;
+        const ring = () => {
+          const base = bells[step % bells.length];
+          playNote(audioCtx, master, base, 3.6, 'sine', 0.18);
+          playNote(audioCtx, master, base * 2, 2.2, 'sine', 0.06);
+          step++;
+        };
+        ring();
+        const id = setInterval(ring, 2400);
+        stopHandlers.push(() => clearInterval(id));
       } else {
+        // 4. Suoni della Foresta (brezza filtrata + lievi cinguettii)
         const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
         const out = buf.getChannelData(0);
         for (let i = 0; i < out.length; i++) out[i] = Math.random() * 2 - 1;
         const noise = audioCtx.createBufferSource();
         noise.buffer = buf; noise.loop = true;
         const filter = audioCtx.createBiquadFilter();
-        filter.type = 'bandpass'; filter.frequency.value = 650; filter.Q.value = 0.7;
-        noise.connect(filter); filter.connect(master); noise.start();
-        stopNodes.push(() => noise.stop());
+        filter.type = 'bandpass'; filter.frequency.value = 620; filter.Q.value = 0.75;
+        const windGain = audioCtx.createGain(); windGain.gain.value = 0.26;
+        noise.connect(filter); filter.connect(windGain); windGain.connect(master); noise.start();
+        stopHandlers.push(() => noise.stop());
+
+        const chirp = () => {
+          if (Math.random() > 0.45) {
+            const f = 1850 + Math.random() * 950;
+            playNote(audioCtx, master, f, 0.22, 'sine', 0.05);
+          }
+        };
+        const cid = setInterval(chirp, 1900);
+        stopHandlers.push(() => clearInterval(cid));
       }
 
       activeTrack = idx;
