@@ -78,10 +78,10 @@
 
     .hydration-water-bg {
       background-image:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(206, 228, 223, 0.52) 100%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='132' viewBox='0 0 132 132'%3E%3Cg fill='none' stroke='%234d6357' stroke-opacity='0.52' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M46 40h40l-4.5 57a6.5 6.5 0 0 1-6.5 6H57a6.5 6.5 0 0 1-6.5-6L46 40z'/%3E%3Cpath d='M48.5 62c9-5 25 5 35-1'/%3E%3Cpath d='M66 18c-6 8-9 12-9 15.5a9 9 0 0 0 18 0C75 30 72 26 66 18z'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: cover, 132px 132px;
-      background-position: center, right 8px bottom -10px;
+        linear-gradient(135deg, rgba(235, 246, 253, 0.88) 0%, rgba(208, 232, 248, 0.78) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 110 110'%3E%3Cg fill='none' stroke='%230077b6' stroke-opacity='0.24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M55 18C42 36 33 50 33 63a22 22 0 0 0 44 0c0-13-9-27-22-45z'/%3E%3Cpath d='M46 66a10 10 0 0 0 8 8'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover, 110px 110px;
+      background-position: center, right 10px bottom -6px;
       background-repeat: no-repeat, no-repeat;
     }
 
@@ -211,29 +211,32 @@
 
       <section class="glass-card rounded-3xl p-5">
         <div class="flex items-center justify-between gap-2">
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1 overflow-hidden">
             <p class="text-xs text-espresso-soft" id="today-full-date"></p>
-            <h2 class="font-serif text-3xl font-semibold text-espresso mt-0.5 truncate" id="greeting-heading">
+            <h2 class="font-serif font-semibold text-espresso mt-0.5 whitespace-nowrap leading-tight" style="font-size: 1.875rem;" id="greeting-heading">
               Ciao ✨
             </h2>
           </div>
-
-          <!-- Icona Raccolta Fedeltà leggermente più grande con contorno marrone chiaro dorato -->
-          <button onclick="openLoyaltyModal()" aria-label="Raccolta Fedeltà"
-            class="shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br from-white/95 to-cipria/80 border-2 border-[#c8a878] shadow-md flex flex-col items-center justify-center active:scale-95 transition relative">
-            <svg class="w-6 h-6 text-[#9b6a5d]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3c2.4 2.5 4 4.8 4 7a4 4 0 1 1-8 0c0-2.2 1.6-4.5 4-7z"/>
-              <path d="M7 18h10"/>
-              <path d="M9 21h6"/>
-            </svg>
-            <span id="loyalty-badge-count" class="text-[10px] font-bold text-salvia-dark leading-none mt-0.5">0pt</span>
-          </button>
 
           <div class="text-right shrink-0">
             <span id="progress-percent" class="text-2xl font-semibold text-salvia-dark">0%</span>
             <p class="text-[10px] uppercase tracking-wider text-espresso-soft">Oggi</p>
           </div>
         </div>
+
+        <!-- Bottone orizzontale Raccolta Fedeltà con contorno oro brillante -->
+        <button onclick="openLoyaltyModal()" aria-label="Raccolta Fedeltà"
+          class="w-full mt-3.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-white/95 via-[#fffdf6] to-cipria/75 border-2 border-[#d4af37] shadow-md flex items-center justify-between active:scale-[0.98] transition">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-[#9b6a5d] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3c2.4 2.5 4 4.8 4 7a4 4 0 1 1-8 0c0-2.2 1.6-4.5 4-7z"/>
+              <path d="M7 18h10"/>
+              <path d="M9 21h6"/>
+            </svg>
+            <span class="text-xs font-semibold text-espresso tracking-wide">Raccolta Fedeltà</span>
+          </span>
+          <span id="loyalty-badge-count" class="text-xs font-bold text-salvia-dark bg-white/90 px-2.5 py-0.5 rounded-full border border-[#d4af37]/50">0pt</span>
+        </button>
 
         <div class="mt-4">
           <div class="w-full h-2.5 bg-white/70 rounded-full overflow-hidden p-[2px]">
@@ -310,7 +313,14 @@
           <div class="pt-3 border-t border-white/60">
             <div class="flex items-center justify-between mb-2">
               <div>
-                <h4 class="text-xs font-semibold text-espresso-soft uppercase tracking-wider">Sonno &amp; Riposo</h4>
+                <h4 class="text-xs font-semibold text-espresso-soft uppercase tracking-wider flex items-center gap-1.5">
+                  <span>Sonno &amp; Riposo</span>
+                  <svg class="w-4 h-4 text-salvia-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 13h5l-5 6h5"/>
+                    <path d="M11 8h4.5L11 13.5h4.5"/>
+                    <path d="M17 4h3.5L17 8h3.5"/>
+                  </svg>
+                </h4>
                 <p class="text-[11px] text-espresso-soft">La pelle si rigenera di notte</p>
               </div>
               <div class="px-3 py-1 rounded-full bg-white/75 border border-white text-sm font-semibold text-espresso">
@@ -358,8 +368,8 @@
 
         <div class="grid grid-cols-2 gap-3 mt-5">
           <button id="mode-btn-breath" onclick="switchRelaxMode('breath')"
-            class="rounded-2xl py-2.5 px-3 text-xs font-semibold transition border border-white bg-white text-espresso shadow-md active:scale-95">
-            Respirazione 4-4-4-4
+            class="rounded-2xl py-2 px-3 text-xs font-semibold leading-tight transition border border-white bg-white text-espresso shadow-md active:scale-95">
+            Respirazione<br/>4-4-4-4
           </button>
           <button id="mode-btn-massage" onclick="switchRelaxMode('massage')"
             class="rounded-2xl py-2.5 px-3 text-xs font-semibold transition border border-white/75 bg-white/45 text-espresso-soft active:scale-95">
@@ -410,7 +420,12 @@
             <span id="massage-label" class="text-[11px] uppercase tracking-widest text-salvia-dark mt-1">Applicazione Crema</span>
           </div>
 
-          <p class="text-xs text-espresso-soft mt-6 max-w-xs leading-relaxed">
+          <button onclick="openMassageGuideModal()"
+            class="mt-4 px-4 py-1.5 rounded-full bg-white/80 border border-[#cfa499] text-xs font-semibold text-[#9b6a5d] shadow-sm active:scale-95 transition">
+            Istruzioni
+          </button>
+
+          <p class="text-xs text-espresso-soft mt-3 max-w-xs leading-relaxed">
             Esegui movimenti dolci dal centro del viso verso l'esterno e dal basso verso l'alto per stimolare la microcircolazione.
           </p>
 
@@ -460,62 +475,7 @@
         </button>
       </section>
 
-      <!-- Guida visiva ai passaggi per un massaggio corretto -->
-      <section class="glass-card rounded-3xl p-5">
-        <h3 class="font-serif text-xl font-semibold text-espresso">Passaggi per un Massaggio Corretto</h3>
-        <p class="text-[11px] text-espresso-soft mt-0.5 mb-3.5">Segui la direzione delle frecce con pressioni dolci e costanti.</p>
-        <div class="grid grid-cols-2 gap-3">
-          <div class="rounded-2xl bg-white/65 border border-white/85 p-3 text-center">
-            <svg viewBox="0 0 100 108" class="w-20 h-22 mx-auto mb-2" fill="none" aria-hidden="true">
-              <ellipse cx="50" cy="54" rx="28" ry="37" fill="#fbf3ee" stroke="#c8a898" stroke-width="1.8"/>
-              <path d="M36 47c2.5-2 6-2 8.5 0M55.5 47c2.5-2 6-2 8.5 0" stroke="#73655f" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M50 51v10c-2 1.5 2 1.5 4 0" stroke="#c8a898" stroke-width="1.2" stroke-linecap="round"/>
-              <path d="M43 72c4 3 10 3 14 0" stroke="#cfa499" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M47 34H30M34 30l-4 4 4 4" stroke="#5e7066" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M53 34h17M66 30l4 4-4 4" stroke="#5e7066" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <p class="text-xs font-semibold text-espresso">1. Fronte</p>
-            <p class="text-[10px] text-espresso-soft mt-0.5">Dal centro verso le tempie</p>
-          </div>
-          <div class="rounded-2xl bg-white/65 border border-white/85 p-3 text-center">
-            <svg viewBox="0 0 100 108" class="w-20 h-22 mx-auto mb-2" fill="none" aria-hidden="true">
-              <ellipse cx="50" cy="54" rx="28" ry="37" fill="#fbf3ee" stroke="#c8a898" stroke-width="1.8"/>
-              <path d="M36 47c2.5-2 6-2 8.5 0M55.5 47c2.5-2 6-2 8.5 0" stroke="#73655f" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M50 51v10c-2 1.5 2 1.5 4 0" stroke="#c8a898" stroke-width="1.2" stroke-linecap="round"/>
-              <path d="M43 72c4 3 10 3 14 0" stroke="#cfa499" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M46 54c-4 3-11 2-14-3M31 54l1-4 4 1" stroke="#5e7066" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M54 54c4 3 11 2 14-3M69 54l-1-4-4 1" stroke="#5e7066" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <p class="text-xs font-semibold text-espresso">2. Contorno Occhi</p>
-            <p class="text-[10px] text-espresso-soft mt-0.5">Picchietta verso l'esterno</p>
-          </div>
-          <div class="rounded-2xl bg-white/65 border border-white/85 p-3 text-center">
-            <svg viewBox="0 0 100 108" class="w-20 h-22 mx-auto mb-2" fill="none" aria-hidden="true">
-              <ellipse cx="50" cy="54" rx="28" ry="37" fill="#fbf3ee" stroke="#c8a898" stroke-width="1.8"/>
-              <path d="M36 47c2.5-2 6-2 8.5 0M55.5 47c2.5-2 6-2 8.5 0" stroke="#73655f" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M50 51v10c-2 1.5 2 1.5 4 0" stroke="#c8a898" stroke-width="1.2" stroke-linecap="round"/>
-              <path d="M43 72c4 3 10 3 14 0" stroke="#cfa499" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M42 66L28 57M29 61l-1-4 4-1" stroke="#9b6a5d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M58 66l14-9M71 61l1-4-4-1" stroke="#9b6a5d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <p class="text-xs font-semibold text-espresso">3. Zigomi</p>
-            <p class="text-[10px] text-espresso-soft mt-0.5">Dal naso verso le orecchie</p>
-          </div>
-          <div class="rounded-2xl bg-white/65 border border-white/85 p-3 text-center">
-            <svg viewBox="0 0 100 108" class="w-20 h-22 mx-auto mb-2" fill="none" aria-hidden="true">
-              <path d="M39 84v16M61 84v16" stroke="#c8a898" stroke-width="1.8" stroke-linecap="round"/>
-              <ellipse cx="50" cy="50" rx="26" ry="34" fill="#fbf3ee" stroke="#c8a898" stroke-width="1.8"/>
-              <path d="M37 44c2.5-2 5.5-2 8 0M55 44c2.5-2 5.5-2 8 0" stroke="#73655f" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M43 66c4 3 10 3 14 0" stroke="#cfa499" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M48 77L32 69M33 73l-1-4 4-1" stroke="#5e7066" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M52 77l16-8M67 73l1-4-4-1" stroke="#5e7066" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M50 98V86M46 90l4-4 4 4" stroke="#9b6a5d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <p class="text-xs font-semibold text-espresso">4. Mandibola &amp; Collo</p>
-            <p class="text-[10px] text-espresso-soft mt-0.5">Dal basso verso l'alto</p>
-          </div>
-        </div>
-      </section>
+
     </main>
 
     <!-- =========================================================
@@ -801,15 +761,15 @@
       </section>
 
       <footer class="flex flex-col items-end pr-2 pt-1">
-        <div class="flex items-center gap-3">
+        <div class="flex items-end gap-3">
           <div class="p-[2.5px] rounded-full bg-gradient-to-br from-[#c8a878] via-[#e3b1a3] to-[#8fa196] shadow-md shrink-0">
             <div class="p-[2px] rounded-full bg-white">
-              <img src="./valentina.png" alt="Valentina Ortese" class="w-12 h-12 rounded-full object-cover object-top" />
+              <img src="./valentina.png" alt="Valentina Ortese" class="w-16 h-16 rounded-full object-cover object-top" />
             </div>
           </div>
-          <div class="text-right">
-            <p class="text-xs italic text-espresso-soft font-medium">da una idea di Valentina Ortese</p>
-            <p class="text-[11px] text-espresso-soft/80">Ver. 1.2</p>
+          <div class="text-right pb-0.5">
+            <p class="text-xs italic text-espresso-soft font-medium leading-tight">da una idea di Valentina Ortese</p>
+            <p class="text-[11px] text-espresso-soft/80 leading-tight mt-0.5">Ver. 1.3</p>
           </div>
         </div>
       </footer>
@@ -840,7 +800,7 @@
           <rect x="3.5" y="5" width="17" height="15.5" rx="3"/>
           <path stroke-linecap="round" d="M8 3v4M16 3v4M3.5 10h17"/>
         </svg>
-        <span class="text-[10px] font-medium text-[#b07d74]">Prenota</span>
+        <span class="text-[10px] font-medium text-[#52525b]">Prenota</span>
       </button>
 
       <button onclick="switchTab('statistiche')" id="nav-statistiche" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-espresso-soft transition">
@@ -929,6 +889,68 @@
       <p class="text-sm text-espresso mt-3">Con <strong>5 punti</strong> hai 5 € di sconto. Puoi usarli subito, e la raccolta riparte da zero, oppure continuare fino a <strong>10 punti</strong> per 15 € di sconto.</p>
       <p class="text-xs text-espresso-soft mt-2">Per usare il premio mostra questa schermata in studio.</p>
       <button onclick="document.getElementById('rewards-modal').classList.add('hidden')" class="mt-4 w-full py-3 rounded-2xl bg-salvia text-white text-sm font-semibold">Ho capito</button>
+    </div>
+  </div>
+
+  <!-- Modal Istruzioni Massaggio -->
+  <div id="massage-guide-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-espresso/35 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-5 max-w-sm w-full shadow-2xl relative">
+      <button onclick="closeMassageGuideModal()" aria-label="Chiudi"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/85 border border-white text-espresso text-xs font-bold">✕</button>
+      <h4 class="font-serif text-2xl font-semibold text-espresso pr-8">Passaggi per un Massaggio Corretto</h4>
+      <p class="text-[11px] text-espresso-soft mt-0.5 mb-3.5">Segui la direzione delle frecce con pressioni dolci e costanti.</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="rounded-2xl bg-white/65 border border-white/85 p-2.5 text-center">
+          <svg viewBox="0 0 100 108" class="w-16 h-18 mx-auto mb-1.5" fill="none" aria-hidden="true">
+            <ellipse cx="50" cy="54" rx="28" ry="37" fill="#fbf3ee" stroke="#c8a898" stroke-width="1.8"/>
+            <path d="M36 47c2.5-2 6-2 8.5 0M55.5 47c2.5-2 6-2 8.5 0" stroke="#73655f" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M50 51v10c-2 1.5 2 1.5 4 0" stroke="#c8a898" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M43 72c4 3 10 3 14 0" stroke="#cfa499" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M47 34H30M34 30l-4 4 4 4" stroke="#5e7066" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M53 34h17M66 30l4 4-4 4" stroke="#5e7066" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="text-xs font-semibold text-espresso">1. Fronte</p>
+          <p class="text-[10px] text-espresso-soft mt-0.5">Dal centro verso le tempie</p>
+        </div>
+        <div class="rounded-2xl bg-white/65 border border-white/85 p-2.5 text-center">
+          <svg viewBox="0 0 100 108" class="w-16 h-18 mx-auto mb-1.5" fill="none" aria-hidden="true">
+            <ellipse cx="50" cy="54" rx="28" ry="37" fill="#fbf3ee" stroke="#c8a898" stroke-width="1.8"/>
+            <path d="M36 47c2.5-2 6-2 8.5 0M55.5 47c2.5-2 6-2 8.5 0" stroke="#73655f" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M50 51v10c-2 1.5 2 1.5 4 0" stroke="#c8a898" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M43 72c4 3 10 3 14 0" stroke="#cfa499" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M46 54c-4 3-11 2-14-3M31 54l1-4 4 1" stroke="#5e7066" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M54 54c4 3 11 2 14-3M69 54l-1-4-4 1" stroke="#5e7066" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="text-xs font-semibold text-espresso">2. Contorno Occhi</p>
+          <p class="text-[10px] text-espresso-soft mt-0.5">Picchietta verso l'esterno</p>
+        </div>
+        <div class="rounded-2xl bg-white/65 border border-white/85 p-2.5 text-center">
+          <svg viewBox="0 0 100 108" class="w-16 h-18 mx-auto mb-1.5" fill="none" aria-hidden="true">
+            <ellipse cx="50" cy="54" rx="28" ry="37" fill="#fbf3ee" stroke="#c8a898" stroke-width="1.8"/>
+            <path d="M36 47c2.5-2 6-2 8.5 0M55.5 47c2.5-2 6-2 8.5 0" stroke="#73655f" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M50 51v10c-2 1.5 2 1.5 4 0" stroke="#c8a898" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M43 72c4 3 10 3 14 0" stroke="#cfa499" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M42 66L28 57M29 61l-1-4 4-1" stroke="#9b6a5d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M58 66l14-9M71 61l1-4-4-1" stroke="#9b6a5d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="text-xs font-semibold text-espresso">3. Zigomi</p>
+          <p class="text-[10px] text-espresso-soft mt-0.5">Dal naso verso le orecchie</p>
+        </div>
+        <div class="rounded-2xl bg-white/65 border border-white/85 p-2.5 text-center">
+          <svg viewBox="0 0 100 108" class="w-16 h-18 mx-auto mb-1.5" fill="none" aria-hidden="true">
+            <path d="M39 84v16M61 84v16" stroke="#c8a898" stroke-width="1.8" stroke-linecap="round"/>
+            <ellipse cx="50" cy="50" rx="26" ry="34" fill="#fbf3ee" stroke="#c8a898" stroke-width="1.8"/>
+            <path d="M37 44c2.5-2 5.5-2 8 0M55 44c2.5-2 5.5-2 8 0" stroke="#73655f" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M43 66c4 3 10 3 14 0" stroke="#cfa499" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M48 77L32 69M33 73l-1-4 4-1" stroke="#5e7066" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M52 77l16-8M67 73l1-4-4-1" stroke="#5e7066" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M50 98V86M46 90l4-4 4 4" stroke="#9b6a5d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="text-xs font-semibold text-espresso">4. Mandibola &amp; Collo</p>
+          <p class="text-[10px] text-espresso-soft mt-0.5">Dal basso verso l'alto</p>
+        </div>
+      </div>
+      <button onclick="closeMassageGuideModal()" class="mt-4 w-full py-2.5 rounded-2xl bg-salvia text-white text-xs font-semibold shadow-sm active:scale-95 transition">Chiudi</button>
     </div>
   </div>
 
@@ -1038,15 +1060,22 @@
 
     function renderDatesAndTip() {
       const now = new Date();
-      const formattedDate = now.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }).toLowerCase();
-      document.getElementById('today-full-date').textContent = formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
+      const weekday = now.toLocaleDateString('it-IT', { weekday: 'long' }).toLowerCase();
+      const dayMonth = now.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }).toLowerCase();
+      document.getElementById('today-full-date').textContent = weekday.charAt(0).toUpperCase() + weekday.slice(1) + ', ' + dayMonth;
       const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
       document.getElementById('daily-tip').textContent = DAILY_TIPS[dayOfYear % DAILY_TIPS.length];
     }
 
     function renderGreeting() {
       const name = appState.userName.trim();
-      document.getElementById('greeting-heading').textContent = name ? `Ciao, ${name} ✨` : 'Ciao ✨';
+      const el = document.getElementById('greeting-heading');
+      el.textContent = name ? `Ciao, ${name} ✨` : 'Ciao ✨';
+      const len = name.length;
+      if (len <= 9) el.style.fontSize = '1.875rem';
+      else if (len <= 13) el.style.fontSize = '1.55rem';
+      else if (len <= 18) el.style.fontSize = '1.25rem';
+      else el.style.fontSize = '1.05rem';
       document.getElementById('user-name-input').value = name;
     }
 
@@ -1584,15 +1613,18 @@
         let count = 3;
         breathCountingDown = true;
         btn.textContent = 'Annulla';
-        document.getElementById('breath-phase').textContent = count;
+        const phaseEl = document.getElementById('breath-phase');
+        phaseEl.className = 'font-serif text-6xl font-bold text-espresso leading-none';
+        phaseEl.textContent = count;
         document.getElementById('breath-counter').textContent = 'Preparati...';
         breathCountdownInterval = setInterval(() => {
           count--;
           if (count > 0) {
-            document.getElementById('breath-phase').textContent = count;
+            phaseEl.textContent = count;
           } else {
             clearInterval(breathCountdownInterval);
             breathCountingDown = false;
+            phaseEl.className = 'font-serif text-2xl font-semibold text-espresso';
             btn.textContent = 'Pausa';
             startBreathCycle();
           }
@@ -1608,7 +1640,9 @@
       clearInterval(breathCountdownInterval);
       breathRunning = false; breathCountingDown = false; breathPhaseIdx = 0; breathSecLeft = 4; breathCycles = 0;
       document.getElementById('breath-circle').style.transform = 'scale(1)';
-      document.getElementById('breath-phase').textContent = 'Pronta';
+      const phaseEl = document.getElementById('breath-phase');
+      phaseEl.className = 'font-serif text-2xl font-semibold text-espresso';
+      phaseEl.textContent = 'Pronta';
       document.getElementById('breath-counter').textContent = '4-4-4-4';
       document.getElementById('breath-toggle-btn').textContent = 'Inizia';
       releaseKeepAwakeIfIdle();
@@ -1657,6 +1691,8 @@
       }, 1000);
     }
     function resetMassage() { setMassageDuration(massageDuration); }
+    function openMassageGuideModal() { document.getElementById('massage-guide-modal').classList.remove('hidden'); }
+    function closeMassageGuideModal() { document.getElementById('massage-guide-modal').classList.add('hidden'); }
 
     // Brani MP3 nella root del repository
     let audioCtx = null, activeTrack = null;
