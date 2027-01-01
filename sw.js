@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vo-beauty-v6';
+const CACHE_NAME = 'vo-beauty-v8';
 const ASSETS = [
   './',
   './index.html',
@@ -24,7 +24,17 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  // I brani passano direttamente dalla rete (Safari richiede risposte parziali)
+  if (req.method !== 'GET' || req.url.endsWith('.mp3')) return;
+  // Prima la rete, così gli aggiornamenti arrivano; offline usa la copia salvata
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(req).then((res) => {
+      if (res.ok || res.type === 'opaque') {
+        const copy = res.clone();
+        event.waitUntil(caches.open(CACHE_NAME).then((c) => c.put(req, copy)));
+      }
+      return res;
+    }).catch(() => caches.match(req))
   );
 });
