@@ -3,1176 +3,931 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Valentina Ortese • Beauty & Relax</title>
-  <meta name="theme-color" content="#f7ebe6" />
+  <title>Valentina Ortese Beauty</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#c99b8c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="VO Beauty" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Cormorant Garamond (elegante per titoli) & Plus Jakarta Sans (pulito per UI) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          },
-          colors: {
-            cipria: '#f3ddd6',
-            sabbia: '#ebe0d6',
-            salvia: '#8fa196',
-            'salvia-dark': '#5e7066',
-            espresso: '#473c38',
-            'espresso-soft': '#73655f',
-          }
-        }
-      }
-    };
-  </script>
-
+  <meta name="apple-mobile-web-app-title" content="Ortese Beauty" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
-      box-sizing: border-box;
+    :root {
+      --bg-1: #f7efe8;
+      --bg-2: #e9dfd5;
+      --bg-3: #e3e8e2;
+      --glass: rgba(255, 255, 255, 0.56);
+      --glass-strong: rgba(255, 255, 255, 0.78);
+      --border: rgba(255, 255, 255, 0.75);
+      --text: #3d3330;
+      --muted: #786a64;
+      --accent: #c99b8c;
+      --accent-dark: #a67667;
+      --sage: #8da08e;
+      --shadow: 0 10px 30px rgba(74, 56, 48, 0.08);
+      --radius: 22px;
     }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      color: #473c38;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(243, 211, 202, 0.85) 0%, transparent 45%),
-        radial-gradient(circle at 88% 18%, rgba(199, 214, 204, 0.75) 0%, transparent 42%),
-        radial-gradient(circle at 80% 85%, rgba(235, 224, 214, 0.9) 0%, transparent 50%),
-        radial-gradient(circle at 18% 82%, rgba(244, 223, 218, 0.8) 0%, transparent 45%),
-        linear-gradient(145deg, #fbf7f4 0%, #f4ece6 50%, #eef2ef 100%);
-      background-attachment: fixed;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
       min-height: 100vh;
-      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255,255,255,0.85), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(201,155,140,0.22), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(141,160,142,0.25), transparent 50%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+      padding-bottom: 92px;
     }
 
-    /* Effetto Glassmorphism satinato */
-    .glass-card {
-      background: rgba(255, 255, 255, 0.58);
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px 16px 24px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .glass {
+      background: var(--glass);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 10px 30px -10px rgba(71, 60, 56, 0.08);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 14px;
     }
 
-    .glass-pill {
-      background: rgba(255, 255, 255, 0.5);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.7);
+    .tip-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.72), rgba(244,230,222,0.62));
+      font-size: 0.9rem;
+      line-height: 1.45;
     }
 
-    .glass-nav {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border-top: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 -8px 30px rgba(71, 60, 56, 0.07);
+    .tip-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-dark);
+      font-weight: 700;
+      margin-bottom: 4px;
     }
 
-    /* Animazione morbida cambio scheda */
-    .tab-panel {
+    .progress-wrap {
+      margin-top: 10px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      height: 8px;
+      background: rgba(255,255,255,0.7);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--sage));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.52);
+      border: 1px solid rgba(255,255,255,0.7);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .check-item:last-child { margin-bottom: 0; }
+    .check-item:active { transform: scale(0.985); }
+    .check-item.done {
+      background: rgba(141, 160, 142, 0.22);
+      border-color: rgba(141, 160, 142, 0.45);
+    }
+
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      color: #fff;
+      background: transparent;
+      flex-shrink: 0;
+    }
+    .check-item.done .check-circle {
+      background: var(--sage);
+      border-color: var(--sage);
+    }
+
+    .counter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .counter-btns {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--glass-strong);
+      color: var(--text);
+      font-size: 1.2rem;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      cursor: pointer;
+    }
+    .counter-val {
+      font-size: 1.2rem;
+      font-weight: 700;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    /* Accordion */
+    .accordion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      margin: 0;
+    }
+    .accordion-header h2 { margin: 0; }
+    .accordion-arrow {
+      font-size: 0.9rem;
+      color: var(--muted);
+      transition: transform 0.25s ease;
+    }
+    .accordion.open .accordion-arrow {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
       display: none;
-      animation: fadeSlide 0.35s ease;
+      margin-top: 12px;
     }
-    .tab-panel.active {
+    .accordion.open .accordion-body {
       display: block;
     }
 
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-
-    /* Cerchio Respirazione 4-4-4-4 */
-    .breath-ring {
-      transition: transform 4s ease-in-out, box-shadow 4s ease-in-out, background-color 2s ease;
-    }
-
-    /* Custom slider elegante */
-    input[type="range"].soft-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 8px;
-      border-radius: 9999px;
-      background: rgba(143, 161, 150, 0.25);
-      outline: none;
-    }
-    input[type="range"].soft-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #8fa196;
-      border: 3px solid #fff;
-      box-shadow: 0 3px 10px rgba(94, 112, 102, 0.35);
+    .pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.52);
+      color: var(--text);
+      font-size: 0.85rem;
       cursor: pointer;
     }
-    input[type="range"].soft-slider::-moz-range-thumb {
-      width: 22px;
-      height: 22px;
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .sleep-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.65);
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    /* Relax & Audio */
+    .timer-circle {
+      width: 170px;
+      height: 170px;
+      margin: 14px auto;
       border-radius: 50%;
-      background: #8fa196;
-      border: 3px solid #fff;
-      box-shadow: 0 3px 10px rgba(94, 112, 102, 0.35);
+      background: radial-gradient(circle, rgba(255,255,255,0.85), rgba(201,155,140,0.32));
+      border: 2px solid rgba(255,255,255,0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(166,118,103,0.18);
+      transition: transform 3.8s ease-in-out;
+    }
+    .timer-circle.expand { transform: scale(1.16); }
+    .timer-time {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .timer-phase {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(166,118,103,0.28);
     }
 
-    /* Safe area bottom padding per iPhone con notch */
-    .safe-pb {
-      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
-    }
-    .nav-safe-pb {
-      padding-bottom: calc(0.6rem + env(safe-area-inset-bottom));
+    .btn-secondary {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.68);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
     }
 
-    /* Toast notifica */
-    #toast {
-      transition: opacity 0.3s ease, transform 0.3s ease;
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
     }
+
+    .track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .track-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.55);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    .track-btn.playing {
+      background: rgba(141,160,142,0.26);
+      border-color: var(--sage);
+      font-weight: 600;
+    }
+
+    .studio-card p {
+      margin: 4px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.62);
+      border: 1px solid rgba(255,255,255,0.85);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Navigation */
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 456px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(61,51,48,0.12);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px;
+      z-index: 20;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 4px;
+      border-radius: 18px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .nav-btn span.ico { font-size: 1.15rem; }
+    .nav-btn.active {
+      background: rgba(201,155,140,0.24);
+      color: var(--accent-dark);
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(61, 51, 48, 0.92);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
-<body class="antialiased selection:bg-cipria selection:text-espresso">
+<body>
+  <div class="toast" id="toast"></div>
 
-  <!-- Contenitore principale mobile-first -->
-  <div class="mx-auto w-full max-w-md min-h-screen px-4 pt-5 safe-pb relative">
-
-    <!-- =========================================================
-         HEADER SUPERIORE (Brand)
-    ========================================================== -->
-    <header class="flex items-center justify-between mb-5">
-      <div>
-        <p class="text-[10px] uppercase tracking-[0.26em] text-espresso-soft font-semibold">Valentina Ortese</p>
-        <h1 class="font-serif text-2xl font-semibold text-espresso leading-tight tracking-wide">Beauty &amp; Relax</h1>
-      </div>
-      <div class="glass-pill rounded-full px-3.5 py-1.5 flex items-center gap-2 shadow-sm">
-        <span class="w-2 h-2 rounded-full bg-salvia animate-pulse"></span>
-        <span id="header-date-short" class="text-xs font-medium text-espresso-soft">Oggi</span>
-      </div>
+  <div class="app">
+    <header>
+      <div class="brand">Valentina Ortese</div>
+      <h1 id="greetingTitle">Ciao</h1>
+      <p class="subtitle">Il tuo spazio quotidiano di cura, bellezza e relax</p>
     </header>
 
-    <!-- =========================================================
-         SCHEDA 1: OGGI (Diario Giornaliero & Progressi)
-    ========================================================== -->
-    <main id="tab-oggi" class="tab-panel active space-y-4">
+    <!-- TAB OGGI -->
+    <section id="tab-oggi" class="tab-pane active">
+      <div class="glass tip-card">
+        <div class="tip-label">Consiglio del giorno</div>
+        <div id="dailyTip"></div>
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>Progressi di oggi</span>
+            <span id="progressText">0%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </div>
 
-      <!-- Saluto e Consiglio del giorno -->
-      <section class="glass-card rounded-3xl p-5">
-        <div class="flex items-start justify-between gap-3">
+      <div class="glass">
+        <h2>Skincare quotidiana</h2>
+        <div class="check-item" data-key="cremaGiorno" onclick="toggleCheck('cremaGiorno')">
+          <span>Crema viso giorno</span><div class="check-circle">✓</div>
+        </div>
+        <div class="check-item" data-key="cremaNotte" onclick="toggleCheck('cremaNotte')">
+          <span>Crema viso notte</span><div class="check-circle">✓</div>
+        </div>
+        <div class="check-item" data-key="contornoOcchi" onclick="toggleCheck('contornoOcchi')">
+          <span>Contorno occhi</span><div class="check-circle">✓</div>
+        </div>
+        <div class="check-item" data-key="massaggioViso" onclick="toggleCheck('massaggioViso')">
+          <span>Massaggio viso</span><div class="check-circle">✓</div>
+        </div>
+      </div>
+
+      <div class="glass">
+        <div class="counter-row">
           <div>
-            <p class="text-xs text-espresso-soft capitalize" id="today-full-date"></p>
-            <h2 class="font-serif text-3xl font-semibold text-espresso mt-0.5">
-              Ciao, <span id="greeting-name">Bella</span> ✨
-            </h2>
+            <h2 style="margin:0;">Acqua & Tisane</h2>
+            <small style="color:var(--muted);">Bicchieri per idratare la pelle</small>
           </div>
-          <div class="text-right">
-            <span id="progress-percent" class="text-2xl font-semibold text-salvia-dark">0%</span>
-            <p class="text-[10px] uppercase tracking-wider text-espresso-soft">Oggi</p>
+          <div class="counter-btns">
+            <button class="btn-circle" onclick="changeWater(-1)">−</button>
+            <div class="counter-val" id="waterVal">0</div>
+            <button class="btn-circle" onclick="changeWater(1)">+</button>
           </div>
         </div>
+      </div>
 
-        <!-- Barra di completamento giornaliera -->
-        <div class="mt-4">
-          <div class="w-full h-2.5 bg-white/70 rounded-full overflow-hidden p-[2px]">
-            <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-[#dfb7ad] via-[#c79e96] to-[#8fa196] transition-all duration-500 ease-out" style="width: 0%;"></div>
+      <!-- Alimentazione espandibile -->
+      <div class="glass accordion" id="acc-alimentazione">
+        <div class="accordion-header" onclick="toggleAccordion('acc-alimentazione')">
+          <h2>Alimentazione</h2>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <div class="pill-group" id="mealPills">
+            <button class="pill" onclick="setMeal('sano')">Mangiato sano</button>
+            <button class="pill" onclick="setMeal('sgarro')">Piccolo sgarro</button>
           </div>
-          <p id="progress-caption" class="text-[11px] text-espresso-soft mt-1.5">Inizia la tua routine di cura e benessere.</p>
-        </div>
-
-        <!-- Consiglio del giorno -->
-        <div class="mt-4 rounded-2xl bg-white/55 border border-white/80 p-3.5 flex items-start gap-3">
-          <div class="w-8 h-8 shrink-0 rounded-xl bg-cipria/70 flex items-center justify-center text-base">🌿</div>
-          <div>
-            <p class="text-[10px] uppercase tracking-[0.16em] text-salvia-dark font-semibold">Consiglio del giorno</p>
-            <p id="daily-tip" class="text-xs text-espresso leading-relaxed mt-0.5"></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Sezione Skincare -->
-      <section class="glass-card rounded-3xl p-5">
-        <div class="flex items-center justify-between mb-3.5">
-          <h3 class="font-serif text-xl font-semibold text-espresso">Skincare Quotidiana</h3>
-          <span class="text-[11px] px-2.5 py-1 rounded-full bg-cipria/55 text-espresso-soft font-medium" id="skincare-count">0/4</span>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5" id="skincare-grid">
-          <!-- Popolato via JS -->
-        </div>
-      </section>
-
-      <!-- Sezione Idratazione -->
-      <section class="glass-card rounded-3xl p-5">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="font-serif text-xl font-semibold text-espresso">Idratazione</h3>
-            <p class="text-xs text-espresso-soft">Bicchieri d'acqua &amp; tisane</p>
-          </div>
-          <div class="flex items-center gap-3">
-            <button onclick="updateWater(-1)" aria-label="Rimuovi bicchiere"
-              class="w-10 h-10 rounded-2xl bg-white/75 border border-white shadow-sm flex items-center justify-center text-xl font-medium text-espresso active:scale-95 transition">−</button>
-            <div class="text-center min-w-[2.5rem]">
-              <span id="water-count" class="text-2xl font-semibold text-salvia-dark">0</span>
-              <span class="text-[10px] block text-espresso-soft">/ 8</span>
-            </div>
-            <button onclick="updateWater(1)" aria-label="Aggiungi bicchiere"
-              class="w-10 h-10 rounded-2xl bg-salvia text-white shadow-sm flex items-center justify-center text-xl font-medium active:scale-95 transition">+</button>
+          <div style="margin-top:12px;">
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:6px;">Ore di sonno</label>
+            <input type="number" step="0.5" min="0" max="16" id="sleepInput" class="sleep-input" placeholder="Es. 7.5" onchange="setSleep(this.value)" />
           </div>
         </div>
-        <!-- Gocce visive -->
-        <div id="water-dots" class="flex justify-between gap-1.5 mt-4"></div>
-      </section>
+      </div>
 
-      <!-- Sezione Alimentazione & Sonno -->
-      <section class="glass-card rounded-3xl p-5 space-y-5">
-        <!-- Alimentazione -->
-        <div>
-          <h3 class="font-serif text-xl font-semibold text-espresso mb-2.5">Alimentazione</h3>
-          <div class="grid grid-cols-2 gap-2.5">
-            <button onclick="setMeal('healthy')" id="meal-healthy"
-              class="rounded-2xl p-3 border text-left transition active:scale-[0.98] bg-white/55 border-white/80">
-              <span class="text-lg block mb-1">🥗</span>
-              <span class="text-xs font-semibold text-espresso block">Mangiato Sano</span>
-              <span class="text-[10px] text-espresso-soft">Equilibrio e freschezza</span>
-            </button>
-            <button onclick="setMeal('cheat')" id="meal-cheat"
-              class="rounded-2xl p-3 border text-left transition active:scale-[0.98] bg-white/55 border-white/80">
-              <span class="text-lg block mb-1">🍫</span>
-              <span class="text-xs font-semibold text-espresso block">Piccolo Sgarro</span>
-              <span class="text-[10px] text-espresso-soft">Va bene così, coccolati</span>
-            </button>
-          </div>
+      <!-- Benessere espandibile -->
+      <div class="glass accordion" id="acc-benessere">
+        <div class="accordion-header" onclick="toggleAccordion('acc-benessere')">
+          <h2>Benessere</h2>
+          <span class="accordion-arrow">▼</span>
         </div>
-
-        <!-- Ore di Sonno -->
-        <div class="pt-3 border-t border-white/60">
-          <div class="flex items-center justify-between mb-2">
-            <div>
-              <h3 class="font-serif text-xl font-semibold text-espresso">Sonno &amp; Riposo</h3>
-              <p class="text-[11px] text-espresso-soft">La pelle si rigenera di notte</p>
-            </div>
-            <div class="px-3 py-1 rounded-full bg-white/75 border border-white text-sm font-semibold text-espresso">
-              <span id="sleep-value">7.5</span> <span class="text-xs font-normal text-espresso-soft">ore</span>
+        <div class="accordion-body">
+          <div class="check-item" data-key="lettura" onclick="toggleCheck('lettura')">
+            <span>Momento di lettura</span><div class="check-circle">✓</div>
+          </div>
+          <div class="check-item" data-key="musica" onclick="toggleCheck('musica')">
+            <span>Ascolto musica relax</span><div class="check-circle">✓</div>
+          </div>
+          <div class="check-item" data-key="attivita" onclick="toggleCheck('attivita')">
+            <span>Stretching / Attività fisica</span><div class="check-circle">✓</div>
+          </div>
+          <div style="margin-top:12px;">
+            <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:6px;">Come senti la tua pelle oggi?</label>
+            <div class="pill-group" id="skinPills">
+              <button class="pill" onclick="setSkin('Radiosa')">Radiosa</button>
+              <button class="pill" onclick="setSkin('Equilibrata')">Equilibrata</button>
+              <button class="pill" onclick="setSkin('Secca')">Secca</button>
+              <button class="pill" onclick="setSkin('Stanca')">Stanca</button>
             </div>
           </div>
-          <div class="flex items-center gap-3 mt-2">
-            <button onclick="adjustSleep(-0.5)" class="w-8 h-8 rounded-xl bg-white/75 border border-white text-espresso font-semibold active:scale-95 transition">−</button>
-            <input id="sleep-slider" type="range" min="3" max="12" step="0.5" value="7.5"
-              oninput="setSleep(this.value)" class="soft-slider flex-1" />
-            <button onclick="adjustSleep(0.5)" class="w-8 h-8 rounded-xl bg-white/75 border border-white text-espresso font-semibold active:scale-95 transition">+</button>
-          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Sezione Benessere & Mindful -->
-      <section class="glass-card rounded-3xl p-5">
-        <div class="flex items-center justify-between mb-3.5">
-          <h3 class="font-serif text-xl font-semibold text-espresso">Benessere &amp; Mindful</h3>
-          <span class="text-[11px] px-2.5 py-1 rounded-full bg-salvia/20 text-salvia-dark font-medium" id="mindful-count">0/3</span>
+    <!-- TAB RELAX -->
+    <section id="tab-relax" class="tab-pane">
+      <div class="glass" style="text-align:center;">
+        <h2>Timer Relax & Skincare</h2>
+        <div class="pill-group" style="justify-content:center;margin-bottom:8px;">
+          <button class="pill active" id="mode-breath" onclick="setTimerMode('breath')">Respirazione</button>
+          <button class="pill" id="mode-cream" onclick="setTimerMode('cream')">Crema (2m)</button>
+          <button class="pill" id="mode-massage" onclick="setTimerMode('massage')">Massaggio (5m)</button>
         </div>
-        <div class="space-y-2.5" id="mindful-list">
-          <!-- Popolato via JS -->
+        <div class="timer-circle" id="timerCircle">
+          <div class="timer-time" id="timerDisplay">02:00</div>
+          <div class="timer-phase" id="timerPhase">Pronta</div>
         </div>
-      </section>
-
-      <!-- Sezione Mood & Luminosità pelle -->
-      <section class="glass-card rounded-3xl p-5">
-        <h3 class="font-serif text-xl font-semibold text-espresso mb-1">Mood &amp; Luminosità Pelle</h3>
-        <p class="text-[11px] text-espresso-soft mb-3">Come senti la tua pelle oggi? (Utile da condividere in cabina)</p>
-        <div class="grid grid-cols-4 gap-2" id="mood-grid">
-          <!-- Popolato via JS -->
+        <div class="btn-row">
+          <button class="btn-primary" id="timerToggleBtn" onclick="toggleTimer()">Avvia</button>
+          <button class="btn-secondary" onclick="resetTimer()">Reset</button>
         </div>
-      </section>
+      </div>
 
-    </main>
-
-    <!-- =========================================================
-         SCHEDA 2: RELAX (Timer Guidato)
-    ========================================================== -->
-    <main id="tab-relax" class="tab-panel space-y-4">
-      <section class="glass-card rounded-3xl p-5 text-center">
-        <h2 class="font-serif text-3xl font-semibold text-espresso">Spazio Relax</h2>
-        <p class="text-xs text-espresso-soft mt-1">Prenditi qualche minuto solo per te.</p>
-
-        <!-- Switch modalità -->
-        <div class="grid grid-cols-2 gap-1.5 bg-white/45 p-1.5 rounded-2xl mt-5 border border-white/70">
-          <button id="mode-btn-breath" onclick="switchRelaxMode('breath')"
-            class="rounded-xl py-2 text-xs font-semibold transition bg-white text-espresso shadow-sm">
-            Respirazione 4-4-4-4
+      <div class="glass">
+        <h2>Suoni & Brani Rilassanti</h2>
+        <div class="track-list" id="trackList">
+          <button class="track-btn" data-track="0" onclick="toggleTrack(0)">
+            <span>1. Breathing Pads (Relax)</span><span>▶</span>
           </button>
-          <button id="mode-btn-massage" onclick="switchRelaxMode('massage')"
-            class="rounded-xl py-2 text-xs font-semibold transition text-espresso-soft">
-            Massaggio &amp; Crema
+          <button class="track-btn" data-track="1" onclick="toggleTrack(1)">
+            <span>2. Sabbia & Armonia (Ambient)</span><span>▶</span>
+          </button>
+          <button class="track-btn" data-track="2" onclick="toggleTrack(2)">
+            <span>3. Onda Calda 432Hz</span><span>▶</span>
+          </button>
+          <button class="track-btn" data-track="3" onclick="toggleTrack(3)">
+            <span>4. Suoni della Foresta</span><span>▶</span>
           </button>
         </div>
+      </div>
+    </section>
 
-        <!-- Pannello Respirazione 4-4-4-4 -->
-        <div id="relax-breath-panel" class="mt-8 mb-4 flex flex-col items-center">
-          <div class="relative w-52 h-52 flex items-center justify-center">
-            <div class="absolute inset-0 rounded-full bg-salvia/15 border border-white/60"></div>
-            <div id="breath-circle"
-              class="breath-ring w-32 h-32 rounded-full bg-gradient-to-br from-[#f3ddd6] via-[#e9d5cd] to-[#cbd7ce] border-2 border-white/90 shadow-lg flex flex-col items-center justify-center">
-              <span id="breath-phase" class="font-serif text-2xl font-semibold text-espresso">Pronta</span>
-              <span id="breath-counter" class="text-xs font-medium text-espresso-soft mt-0.5">4-4-4-4</span>
-            </div>
-          </div>
+    <!-- TAB STUDI -->
+    <section id="tab-studi" class="tab-pane">
+      <div class="glass studio-card">
+        <h2>Studio di Milano</h2>
+        <p>Trattamenti viso e corpo su appuntamento.</p>
+      </div>
 
-          <p id="breath-hint" class="text-xs text-espresso-soft mt-6 max-w-xs leading-relaxed">
-            La respirazione quadrata calma il sistema nervoso e distende i tratti del viso.
-          </p>
+      <div class="glass studio-card">
+        <h2>Studio di Buccinasco</h2>
+        <p>Trattamenti viso e corpo su appuntamento.</p>
+      </div>
 
-          <div class="flex gap-3 mt-5">
-            <button id="breath-toggle-btn" onclick="toggleBreath()"
-              class="px-7 py-3 rounded-2xl bg-salvia text-white text-sm font-semibold shadow-md active:scale-95 transition">
-              Inizia
-            </button>
-            <button onclick="resetBreath()"
-              class="px-5 py-3 rounded-2xl bg-white/75 border border-white text-espresso text-sm font-medium active:scale-95 transition">
-              Reset
-            </button>
-          </div>
-        </div>
-
-        <!-- Pannello Timer Massaggio Viso / Crema -->
-        <div id="relax-massage-panel" class="hidden mt-8 mb-4 flex flex-col items-center">
-          <div class="flex gap-2.5 mb-6">
-            <button id="preset-2m" onclick="setMassageDuration(120)"
-              class="px-5 py-2 rounded-full text-xs font-semibold border transition bg-white text-espresso border-white shadow-sm">
-              2 min • Crema
-            </button>
-            <button id="preset-5m" onclick="setMassageDuration(300)"
-              class="px-5 py-2 rounded-full text-xs font-semibold border transition bg-white/45 text-espresso-soft border-white/70">
-              5 min • Massaggio
-            </button>
-          </div>
-
-          <div class="w-48 h-48 rounded-full bg-white/60 border-4 border-white shadow-inner flex flex-col items-center justify-center relative">
-            <span id="massage-display" class="font-serif text-5xl font-semibold text-espresso tracking-wider">02:00</span>
-            <span id="massage-label" class="text-[11px] uppercase tracking-widest text-salvia-dark mt-1">Applicazione Crema</span>
-          </div>
-
-          <p class="text-xs text-espresso-soft mt-6 max-w-xs leading-relaxed">
-            Esegui movimenti dolci dal centro del viso verso l'esterno e dal basso verso l'alto per stimolare la microcircolazione.
-          </p>
-
-          <div class="flex gap-3 mt-5">
-            <button id="massage-toggle-btn" onclick="toggleMassage()"
-              class="px-7 py-3 rounded-2xl bg-[#cfa499] text-white text-sm font-semibold shadow-md active:scale-95 transition">
-              Avvia
-            </button>
-            <button onclick="resetMassage()"
-              class="px-5 py-3 rounded-2xl bg-white/75 border border-white text-espresso text-sm font-medium active:scale-95 transition">
-              Reset
-            </button>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- =========================================================
-         SCHEDA 3: STUDI (Contatti & Appuntamenti)
-    ========================================================== -->
-    <main id="tab-studi" class="tab-panel space-y-4">
-      <section class="glass-card rounded-3xl p-5">
-        <h2 class="font-serif text-3xl font-semibold text-espresso">I Miei Studi</h2>
-        <p class="text-xs text-espresso-soft mt-1">Prenota il tuo prossimo momento di bellezza e benessere.</p>
-
-        <!-- Studio Milano -->
-        <div class="mt-5 rounded-2xl bg-white/60 border border-white/85 p-4">
-          <div class="flex items-start justify-between">
-            <div>
-              <span class="text-[10px] uppercase tracking-[0.18em] text-salvia-dark font-semibold">Sede 01</span>
-              <h3 class="font-serif text-2xl font-semibold text-espresso">Studio Milano</h3>
-              <p class="text-xs text-espresso-soft mt-0.5">Trattamenti viso, corpo e consulenze personalizzate.</p>
-            </div>
-            <span class="text-xl">🏛️</span>
-          </div>
-          <div class="mt-3.5 flex gap-2">
-            <a href="https://wa.me/390000000000?text=Ciao%20Valentina%2C%20vorrei%20prenotare%20un%20appuntamento%20allo%20studio%20di%20Milano."
-               target="_blank" rel="noopener"
-               class="flex-1 text-center py-2.5 px-3 rounded-xl bg-salvia text-white text-xs font-semibold shadow-sm active:scale-95 transition">
-              Prenota su WhatsApp
-            </a>
-          </div>
-        </div>
-
-        <!-- Studio Buccinasco -->
-        <div class="mt-3.5 rounded-2xl bg-white/60 border border-white/85 p-4">
-          <div class="flex items-start justify-between">
-            <div>
-              <span class="text-[10px] uppercase tracking-[0.18em] text-salvia-dark font-semibold">Sede 02</span>
-              <h3 class="font-serif text-2xl font-semibold text-espresso">Studio Buccinasco</h3>
-              <p class="text-xs text-espresso-soft mt-0.5">Il tuo angolo di relax alle porte di Milano.</p>
-            </div>
-            <span class="text-xl">🌸</span>
-          </div>
-          <div class="mt-3.5 flex gap-2">
-            <a href="https://wa.me/390000000000?text=Ciao%20Valentina%2C%20vorrei%20prenotare%20un%20appuntamento%20allo%20studio%20di%20Buccinasco."
-               target="_blank" rel="noopener"
-               class="flex-1 text-center py-2.5 px-3 rounded-xl bg-[#cfa499] text-white text-xs font-semibold shadow-sm active:scale-95 transition">
-              Prenota su WhatsApp
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Sito Web & Social -->
-      <section class="glass-card rounded-3xl p-5 space-y-2.5">
-        <h3 class="font-serif text-xl font-semibold text-espresso mb-2">Online &amp; Social</h3>
-
-        <a href="https://www.valentinaortese.com" target="_blank" rel="noopener"
-           class="flex items-center justify-between p-3.5 rounded-2xl bg-white/65 border border-white/85 hover:bg-white/85 transition active:scale-[0.98]">
-          <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-cipria/70 flex items-center justify-center text-base">🌐</span>
-            <div>
-              <p class="text-xs font-semibold text-espresso">Sito Ufficiale</p>
-              <p class="text-[11px] text-espresso-soft">www.valentinaortese.com</p>
-            </div>
-          </div>
-          <span class="text-espresso-soft text-sm">↗</span>
+      <div class="glass" style="display:flex;flex-direction:column;gap:10px;">
+        <a class="btn-primary" href="https://wa.me/393534245047" target="_blank" rel="noopener">
+          Scrivi su WhatsApp · 353 4245047
         </a>
-
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener"
-           class="flex items-center justify-between p-3.5 rounded-2xl bg-white/65 border border-white/85 hover:bg-white/85 transition active:scale-[0.98]">
-          <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-sabbia flex items-center justify-center text-base">📸</span>
-            <div>
-              <p class="text-xs font-semibold text-espresso">Instagram</p>
-              <p class="text-[11px] text-espresso-soft">Consigli quotidiani e novità</p>
-            </div>
-          </div>
-          <span class="text-espresso-soft text-sm">↗</span>
+        <a class="btn-secondary" href="mailto:info@valentinaortese.com">
+          Email · info@valentinaortese.com
         </a>
-
-        <a href="https://www.facebook.com/" target="_blank" rel="noopener"
-           class="flex items-center justify-between p-3.5 rounded-2xl bg-white/65 border border-white/85 hover:bg-white/85 transition active:scale-[0.98]">
-          <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-salvia/20 flex items-center justify-center text-base">💬</span>
-            <div>
-              <p class="text-xs font-semibold text-espresso">Facebook</p>
-              <p class="text-[11px] text-espresso-soft">Segui la pagina ufficiale</p>
-            </div>
-          </div>
-          <span class="text-espresso-soft text-sm">↗</span>
+        <a class="btn-secondary" href="https://www.valentinaortese.com" target="_blank" rel="noopener">
+          Visita www.valentinaortese.com
         </a>
-      </section>
-    </main>
+        <a class="social-link" href="https://www.instagram.com/valentinaortese/" target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="6" stroke="#c99b8c" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4.5" stroke="#c99b8c" stroke-width="2"/>
+            <circle cx="17.5" cy="6.5" r="1.3" fill="#c99b8c"/>
+          </svg>
+          Seguimi su Instagram
+        </a>
+      </div>
+    </section>
 
-    <!-- =========================================================
-         SCHEDA 4: IMPOSTAZIONI (Backup, Restore & Dati Locali)
-    ========================================================== -->
-    <main id="tab-impostazioni" class="tab-panel space-y-4">
-      <section class="glass-card rounded-3xl p-5">
-        <h2 class="font-serif text-3xl font-semibold text-espresso">Impostazioni</h2>
-        <p class="text-xs text-espresso-soft mt-1">Personalizza il tuo profilo e gestisci i tuoi dati in totale privacy.</p>
+    <!-- TAB IMPOSTAZIONI -->
+    <section id="tab-impostazioni" class="tab-pane">
+      <div class="glass">
+        <h2>Il tuo profilo</h2>
+        <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:6px;">Nome (facoltativo)</label>
+        <input type="text" id="nameInput" class="sleep-input" placeholder="Inserisci il tuo nome" />
+        <button class="btn-primary" style="margin-top:10px;" onclick="saveName()">Salva nome</button>
+      </div>
 
-        <!-- Nome Cliente -->
-        <div class="mt-5">
-          <label for="user-name-input" class="block text-xs font-semibold text-espresso mb-1.5">Il tuo nome</label>
-          <div class="flex gap-2">
-            <input id="user-name-input" type="text" placeholder="Es. Chiara"
-              class="flex-1 rounded-2xl bg-white/75 border border-white px-4 py-2.5 text-sm text-espresso placeholder:text-espresso-soft/60 focus:outline-none focus:ring-2 focus:ring-salvia/50" />
-            <button onclick="saveUserName()"
-              class="px-5 py-2.5 rounded-2xl bg-salvia text-white text-xs font-semibold shadow-sm active:scale-95 transition">
-              Salva
-            </button>
-          </div>
+      <div class="glass">
+        <h2>Backup & Ripristino (Locale)</h2>
+        <p style="font-size:0.85rem;color:var(--muted);margin-top:0;">
+          Tutti i tuoi dati restano salvati solo sul tuo telefono. Puoi esportare un file di backup <strong>.json</strong> o ripristinarlo quando vuoi.
+        </p>
+        <button class="btn-primary" onclick="exportBackup()">Esporta Backup (.json)</button>
+        <div style="margin-top:10px;">
+          <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)" />
+          <button class="btn-secondary" onclick="document.getElementById('importFile').click()">Ripristina da file (.json)</button>
         </div>
-      </section>
-
-      <!-- Backup & Restore -->
-      <section class="glass-card rounded-3xl p-5 space-y-4">
-        <div>
-          <h3 class="font-serif text-xl font-semibold text-espresso">Backup &amp; Ripristino</h3>
-          <p class="text-xs text-espresso-soft mt-0.5 leading-relaxed">
-            Salva una copia del tuo storico sul telefonino o ripristina un backup precedente.
-          </p>
-        </div>
-
-        <div class="rounded-2xl bg-white/50 border border-white/80 p-3.5 flex items-center justify-between">
-          <div>
-            <p class="text-[11px] uppercase tracking-wider text-espresso-soft font-medium">Giorni salvati</p>
-            <p id="saved-days-count" class="text-xl font-semibold text-espresso">0</p>
-          </div>
-          <span class="text-2xl">🗂️</span>
-        </div>
-
-        <!-- Pulsante Scarica Backup -->
-        <button onclick="exportBackup()"
-          class="w-full py-3.5 px-4 rounded-2xl bg-salvia text-white text-sm font-semibold shadow-sm flex items-center justify-center gap-2 active:scale-[0.98] transition">
-          <span>⬇️</span> Scarica Backup (.json)
-        </button>
-
-        <!-- Pulsante Ripristina da File -->
-        <input type="file" id="restore-file-input" accept=".json,application/json" class="hidden" onchange="importBackup(event)" />
-        <button onclick="document.getElementById('restore-file-input').click()"
-          class="w-full py-3.5 px-4 rounded-2xl bg-white/80 border border-white text-espresso text-sm font-semibold shadow-sm flex items-center justify-center gap-2 active:scale-[0.98] transition">
-          <span>⬆️</span> Ripristina da File (.json)
-        </button>
-      </section>
-
-      <!-- Privacy & Reset -->
-      <section class="glass-card rounded-3xl p-5 space-y-4">
-        <div class="rounded-2xl bg-salvia/10 border border-salvia/20 p-3.5 flex items-start gap-3">
-          <span class="text-lg">🔒</span>
-          <p class="text-xs text-espresso leading-relaxed">
-            <strong>La tua privacy al primo posto:</strong> tutti i tuoi progressi, le ore di sonno e le preferenze restano salvati esclusivamente sul tuo telefono. Non utilizziamo nessun database esterno.
-          </p>
-        </div>
-
-        <div class="pt-2 border-t border-white/60">
-          <button onclick="openResetModal()"
-            class="w-full py-3 px-4 rounded-2xl bg-[#f7e1de] border border-[#ecc8c3] text-[#8d4940] text-xs font-semibold active:scale-[0.98] transition">
-            Cancella tutti i dati locali
-          </button>
-        </div>
-      </section>
-    </main>
-
+      </div>
+    </section>
   </div>
 
-  <!-- =========================================================
-       NAVIGAZIONE INFERIORE FISSA (4 Schede)
-  ========================================================== -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 glass-nav nav-safe-pb pt-2 px-2">
-    <div class="mx-auto max-w-md grid grid-cols-4 gap-1">
-      <button onclick="switchTab('oggi')" id="nav-oggi" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-salvia-dark transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8-4.9-3.6h6.1L12 3z"/>
-        </svg>
-        <span class="text-[11px] font-semibold">Oggi</span>
-      </button>
-
-      <button onclick="switchTab('relax')" id="nav-relax" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-espresso-soft transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="8.5"/>
-          <path stroke-linecap="round" d="M12 7.5V12l3 2"/>
-        </svg>
-        <span class="text-[11px] font-medium">Relax</span>
-      </button>
-
-      <button onclick="switchTab('studi')" id="nav-studi" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-espresso-soft transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-4.5 7-10a7 7 0 10-14 0c0 5.5 7 10 7 10z"/>
-          <circle cx="12" cy="11" r="2.5"/>
-        </svg>
-        <span class="text-[11px] font-medium">Studi</span>
-      </button>
-
-      <button onclick="switchTab('impostazioni')" id="nav-impostazioni" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-2xl text-espresso-soft transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10.3 4.3a1.7 1.7 0 013.4 0l.2 1.1a6.6 6.6 0 011.7.7l1-.6a1.7 1.7 0 012.4 2.4l-.6 1c.3.5.5 1.1.7 1.7l1.1.2a1.7 1.7 0 010 3.4l-1.1.2a6.6 6.6 0 01-.7 1.7l.6 1a1.7 1.7 0 01-2.4 2.4l-1-.6a6.6 6.6 0 01-1.7.7l-.2 1.1a1.7 1.7 0 01-3.4 0l-.2-1.1a6.6 6.6 0 01-1.7-.7l-1 .6a1.7 1.7 0 01-2.4-2.4l.6-1a6.6 6.6 0 01-.7-1.7l-1.1-.2a1.7 1.7 0 010-3.4l1.1-.2a6.6 6.6 0 01.7-1.7l-.6-1a1.7 1.7 0 012.4-2.4l1 .6a6.6 6.6 0 011.7-.7l.2-1.1z"/>
-          <circle cx="12" cy="12" r="2.8"/>
-        </svg>
-        <span class="text-[11px] font-medium">Impostazioni</span>
-      </button>
-    </div>
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="oggi" onclick="switchTab('oggi')"><span class="ico">✦</span>Oggi</button>
+    <button class="nav-btn" data-tab="relax" onclick="switchTab('relax')"><span class="ico">◎</span>Relax</button>
+    <button class="nav-btn" data-tab="studi" onclick="switchTab('studi')"><span class="ico">♡</span>Studi</button>
+    <button class="nav-btn" data-tab="impostazioni" onclick="switchTab('impostazioni')"><span class="ico">⚙</span>Impostazioni</button>
   </nav>
 
-  <!-- Modal Conferma Reset (senza usare confirm()) -->
-  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-espresso/30 backdrop-blur-sm flex items-center justify-center p-5">
-    <div class="glass-card rounded-3xl p-6 max-w-xs w-full text-center shadow-2xl">
-      <div class="text-3xl mb-2">🫧</div>
-      <h4 class="font-serif text-2xl font-semibold text-espresso">Cancellare i dati?</h4>
-      <p class="text-xs text-espresso-soft mt-2 leading-relaxed">
-        Tutti i tuoi progressi giornalieri salvati su questo telefono verranno eliminati. Ti consigliamo di fare prima un backup.
-      </p>
-      <div class="flex gap-2.5 mt-5">
-        <button onclick="closeResetModal()"
-          class="flex-1 py-2.5 rounded-2xl bg-white/80 border border-white text-espresso text-xs font-semibold">
-          Annulla
-        </button>
-        <button onclick="confirmResetAll()"
-          class="flex-1 py-2.5 rounded-2xl bg-[#b96b60] text-white text-xs font-semibold shadow-sm">
-          Cancella
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notifica -->
-  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none translate-y-[-10px]">
-    <div class="glass-card rounded-full px-5 py-2.5 shadow-lg flex items-center gap-2 border border-white">
-      <span id="toast-icon">✨</span>
-      <span id="toast-text" class="text-xs font-semibold text-espresso whitespace-nowrap">Salvato</span>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       LOGICA JAVASCRIPT (localStorage, Backup/Restore, Timer)
-  ========================================================== -->
   <script>
-    const STORAGE_KEY = 'vo_beauty_app_v1';
-
-    const DAILY_TIPS = [
-      "Applica sempre la crema viso con movimenti delicati dal centro verso l'esterno e dal basso verso l'alto.",
-      "Un bicchiere d'acqua tiepida appena sveglia aiuta a risvegliare la pelle dall'interno.",
-      "Il contorno occhi va picchiettato con l'anulare: è il dito più leggero e delicato.",
-      "Cinque minuti di respirazione lenta prima di dormire riducono lo stress visibile sul viso.",
-      "Cambia la federa del cuscino spesso: la tua pelle ti ringrazierà per freschezza e luminosità.",
-      "Dopo il lavaggio del viso, tampona con un asciugamano morbido senza strofinare.",
-      "Una tisana serale idrata la pelle mentre ti prepari a un sonno rigenerante."
+    const STORAGE_KEY = 'valentina_ortese_beauty_v1';
+    const TIPS = [
+      "Applica la crema viso con movimenti lenti dal centro verso l'esterno e verso l'alto.",
+      "Un bicchiere d'acqua tiepida al risveglio aiuta subito la luminosità della pelle.",
+      "Picchietta delicatamente il contorno occhi con l'anulare: è il dito più leggero.",
+      "Anche 5 minuti di respirazione profonda prima di dormire distendono i tratti del viso.",
+      "Non dimenticare collo e décolleté durante la tua routine serale."
     ];
 
-    const SKINCARE_ITEMS = [
-      { key: 'dayCream', label: 'Crema Giorno', icon: '☀️' },
-      { key: 'nightCream', label: 'Crema Notte', icon: '🌙' },
-      { key: 'eyeContour', label: 'Contorno Occhi', icon: '👁️' },
-      { key: 'faceMassage', label: 'Massaggio Viso', icon: '💆‍♀️' },
-    ];
+    const todayKey = new Date().toISOString().slice(0, 10);
 
-    const MINDFUL_ITEMS = [
-      { key: 'stretching', label: 'Stretching / Attività fisica', desc: 'Anche 10 minuti fanno la differenza', icon: '🧘‍♀️' },
-      { key: 'reading', label: 'Momento di lettura', desc: 'Qualche pagina solo per te', icon: '📖' },
-      { key: 'music', label: 'Musica relax', desc: 'Stacca la mente e respira', icon: '🎧' },
-    ];
-
-    const MOOD_ITEMS = [
-      { key: 'radiosa', label: 'Radiosa', icon: '✨' },
-      { key: 'equilibrata', label: 'Equilibrata', icon: '🌿' },
-      { key: 'stanca', label: 'Stanca', icon: '😴' },
-      { key: 'secca', label: 'Secca', icon: '💧' },
-    ];
-
-    // Restituisce chiave data locale YYYY-MM-DD
-    function getTodayKey() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
-    function createEmptyDay() {
-      return {
-        skincare: { dayCream: false, nightCream: false, eyeContour: false, faceMassage: false },
-        water: 0,
-        meal: null, // 'healthy' | 'cheat' | null
-        sleep: 7.5,
-        mindful: { stretching: false, reading: false, music: false },
-        mood: null // 'radiosa' | 'equilibrata' | 'stanca' | 'secca' | null
-      };
-    }
-
-    function loadStore() {
+    function loadData() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { userName: '', days: {} };
-        const parsed = JSON.parse(raw);
-        if (typeof parsed !== 'object' || parsed === null) return { userName: '', days: {} };
-        return {
-          userName: typeof parsed.userName === 'string' ? parsed.userName : '',
-          days: typeof parsed.days === 'object' && parsed.days !== null ? parsed.days : {}
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { name: '', days: {} };
+      } catch {
+        return { name: '', days: {} };
+      }
+    }
+
+    function saveData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function getToday(data) {
+      if (!data.days[todayKey]) {
+        data.days[todayKey] = {
+          cremaGiorno: false, cremaNotte: false, contornoOcchi: false, massaggioViso: false,
+          lettura: false, musica: false, attivita: false,
+          water: 0, meal: '', sleep: '', skin: ''
         };
-      } catch (e) {
-        return { userName: '', days: {} };
       }
+      return data.days[todayKey];
     }
 
-    let appState = loadStore();
-
-    function getTodayData() {
-      const key = getTodayKey();
-      if (!appState.days[key]) {
-        appState.days[key] = createEmptyDay();
-      }
-      return appState.days[key];
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
     }
 
-    function saveStore() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        showToast('Errore nel salvataggio locale', '⚠️');
-      }
-      updateSavedDaysCount();
-    }
+    function render() {
+      const data = loadData();
+      const day = getToday(data);
 
-    // =========================================================
-    // RENDERING INTERFACCIA "OGGI"
-    // =========================================================
-    function renderDatesAndTip() {
-      const now = new Date();
-      const fullDate = now.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
-      const shortDate = now.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
-      document.getElementById('today-full-date').textContent = fullDate;
-      document.getElementById('header-date-short').textContent = shortDate;
+      const greeting = document.getElementById('greetingTitle');
+      greeting.textContent = data.name && data.name.trim() ? `Ciao ${data.name.trim()}` : 'Ciao';
+      document.getElementById('nameInput').value = data.name || '';
 
-      const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
-      document.getElementById('daily-tip').textContent = DAILY_TIPS[dayOfYear % DAILY_TIPS.length];
-    }
+      const tipIndex = Math.floor(Date.now() / 86400000) % TIPS.length;
+      document.getElementById('dailyTip').textContent = TIPS[tipIndex];
 
-    function renderGreeting() {
-      const name = appState.userName.trim();
-      document.getElementById('greeting-name').textContent = name || 'Bella';
-      document.getElementById('user-name-input').value = name;
-    }
-
-    function renderSkincare() {
-      const day = getTodayData();
-      const grid = document.getElementById('skincare-grid');
+      const keys = ['cremaGiorno', 'cremaNotte', 'contornoOcchi', 'massaggioViso', 'lettura', 'musica', 'attivita'];
       let done = 0;
+      keys.forEach(k => {
+        const el = document.querySelector(`[data-key="${k}"]`);
+        if (el) el.classList.toggle('done', !!day[k]);
+        if (day[k]) done++;
+      });
 
-      grid.innerHTML = SKINCARE_ITEMS.map(item => {
-        const active = !!day.skincare[item.key];
-        if (active) done++;
-        return `
-          <button onclick="toggleSkincare('${item.key}')"
-            class="rounded-2xl p-3.5 border text-left transition active:scale-[0.97] flex flex-col justify-between min-h-[82px]
-            ${active ? 'bg-salvia/90 border-salvia text-white shadow-sm' : 'bg-white/60 border-white/85 text-espresso'}">
-            <div class="flex items-center justify-between w-full">
-              <span class="text-lg">${item.icon}</span>
-              <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold
-                ${active ? 'bg-white text-salvia-dark' : 'border border-espresso-soft/30'}">
-                ${active ? '✓' : ''}
-              </span>
-            </div>
-            <span class="text-xs font-semibold mt-2">${item.label}</span>
-          </button>
-        `;
-      }).join('');
+      document.getElementById('waterVal').textContent = day.water || 0;
+      document.getElementById('sleepInput').value = day.sleep || '';
 
-      document.getElementById('skincare-count').textContent = `${done}/${SKINCARE_ITEMS.length}`;
+      document.querySelectorAll('#mealPills .pill').forEach(btn => {
+        const isSano = btn.textContent.toLowerCase().includes('sano');
+        btn.classList.toggle('active', (day.meal === 'sano' && isSano) || (day.meal === 'sgarro' && !isSano));
+      });
+
+      document.querySelectorAll('#skinPills .pill').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent === day.skin);
+      });
+
+      const pct = Math.round((done / keys.length) * 100);
+      document.getElementById('progressText').textContent = pct + '%';
+      document.getElementById('progressFill').style.width = pct + '%';
     }
 
-    function renderWater() {
-      const day = getTodayData();
-      document.getElementById('water-count').textContent = day.water;
-      const dots = document.getElementById('water-dots');
-      let html = '';
-      for (let i = 1; i <= 8; i++) {
-        const filled = i <= day.water;
-        html += `<div class="h-2.5 flex-1 rounded-full transition-all duration-300 ${filled ? 'bg-salvia shadow-sm' : 'bg-white/60 border border-white/70'}"></div>`;
-      }
-      dots.innerHTML = html;
+    function toggleCheck(key) {
+      const data = loadData();
+      const day = getToday(data);
+      day[key] = !day[key];
+      saveData(data);
+      render();
     }
 
-    function renderMeal() {
-      const day = getTodayData();
-      const healthyBtn = document.getElementById('meal-healthy');
-      const cheatBtn = document.getElementById('meal-cheat');
-
-      const base = 'rounded-2xl p-3 border text-left transition active:scale-[0.98] ';
-      healthyBtn.className = base + (day.meal === 'healthy'
-        ? 'bg-salvia/25 border-salvia ring-1 ring-salvia/40'
-        : 'bg-white/55 border-white/80');
-      cheatBtn.className = base + (day.meal === 'cheat'
-        ? 'bg-cipria/80 border-[#cfa499] ring-1 ring-[#cfa499]/50'
-        : 'bg-white/55 border-white/80');
+    function changeWater(delta) {
+      const data = loadData();
+      const day = getToday(data);
+      day.water = Math.max(0, (day.water || 0) + delta);
+      saveData(data);
+      render();
     }
 
-    function renderSleep() {
-      const day = getTodayData();
-      const val = Number(day.sleep || 7.5);
-      document.getElementById('sleep-value').textContent = val;
-      document.getElementById('sleep-slider').value = val;
-    }
-
-    function renderMindful() {
-      const day = getTodayData();
-      const list = document.getElementById('mindful-list');
-      let done = 0;
-
-      list.innerHTML = MINDFUL_ITEMS.map(item => {
-        const active = !!day.mindful[item.key];
-        if (active) done++;
-        return `
-          <button onclick="toggleMindful('${item.key}')"
-            class="w-full rounded-2xl p-3 border flex items-center justify-between transition active:scale-[0.98]
-            ${active ? 'bg-salvia/20 border-salvia/60' : 'bg-white/60 border-white/85'}">
-            <div class="flex items-center gap-3 text-left">
-              <span class="w-9 h-9 rounded-xl bg-white/80 flex items-center justify-center text-base">${item.icon}</span>
-              <div>
-                <p class="text-xs font-semibold text-espresso">${item.label}</p>
-                <p class="text-[10px] text-espresso-soft">${item.desc}</p>
-              </div>
-            </div>
-            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0
-              ${active ? 'bg-salvia text-white' : 'border border-espresso-soft/30 bg-white/50'}">
-              ${active ? '✓' : ''}
-            </span>
-          </button>
-        `;
-      }).join('');
-
-      document.getElementById('mindful-count').textContent = `${done}/${MINDFUL_ITEMS.length}`;
-    }
-
-    function renderMood() {
-      const day = getTodayData();
-      const grid = document.getElementById('mood-grid');
-      grid.innerHTML = MOOD_ITEMS.map(item => {
-        const active = day.mood === item.key;
-        return `
-          <button onclick="setMood('${item.key}')"
-            class="rounded-2xl py-2.5 px-1 border flex flex-col items-center gap-1 transition active:scale-95
-            ${active ? 'bg-cipria/85 border-[#cfa499] shadow-sm' : 'bg-white/55 border-white/80'}">
-            <span class="text-lg">${item.icon}</span>
-            <span class="text-[10px] font-semibold text-espresso">${item.label}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function updateProgress() {
-      const day = getTodayData();
-      const skincareDone = Object.values(day.skincare).filter(Boolean).length; // max 4
-      const mindfulDone = Object.values(day.mindful).filter(Boolean).length; // max 3
-      const waterDone = Math.min(day.water, 8) >= 4 ? 1 : 0; // 1 punto se >= 4 bicchieri
-      const mealDone = day.meal ? 1 : 0;
-      const moodDone = day.mood ? 1 : 0;
-
-      const total = skincareDone + mindfulDone + waterDone + mealDone + moodDone;
-      const maxTotal = 10;
-      const pct = Math.round((total / maxTotal) * 100);
-
-      document.getElementById('progress-percent').textContent = `${pct}%`;
-      document.getElementById('progress-bar').style.width = `${pct}%`;
-
-      const caption = document.getElementById('progress-caption');
-      if (pct === 0) caption.textContent = "Inizia la tua routine di cura e benessere.";
-      else if (pct < 40) caption.textContent = "Ottimo inizio! Ogni piccolo gesto conta.";
-      else if (pct < 80) caption.textContent = "Stai andando benissimo, continua a coccolarti.";
-      else if (pct < 100) caption.textContent = "Quasi completa! Ti meriti un momento di relax.";
-      else caption.textContent = "Giornata meravigliosa completata al 100%!";
-    }
-
-    function renderAllToday() {
-      renderGreeting();
-      renderSkincare();
-      renderWater();
-      renderMeal();
-      renderSleep();
-      renderMindful();
-      renderMood();
-      updateProgress();
-      updateSavedDaysCount();
-    }
-
-    // Azioni giornaliere
-    function toggleSkincare(key) {
-      const day = getTodayData();
-      day.skincare[key] = !day.skincare[key];
-      saveStore();
-      renderSkincare();
-      updateProgress();
-    }
-
-    function updateWater(delta) {
-      const day = getTodayData();
-      day.water = Math.max(0, Math.min(20, day.water + delta));
-      saveStore();
-      renderWater();
-      updateProgress();
-    }
-
-    function setMeal(type) {
-      const day = getTodayData();
-      day.meal = day.meal === type ? null : type;
-      saveStore();
-      renderMeal();
-      updateProgress();
+    function setMeal(val) {
+      const data = loadData();
+      getToday(data).meal = val;
+      saveData(data);
+      render();
     }
 
     function setSleep(val) {
-      const day = getTodayData();
-      day.sleep = parseFloat(val);
-      saveStore();
-      document.getElementById('sleep-value').textContent = day.sleep;
+      const data = loadData();
+      getToday(data).sleep = val;
+      saveData(data);
     }
 
-    function adjustSleep(delta) {
-      const day = getTodayData();
-      const next = Math.max(3, Math.min(12, Number(day.sleep || 7.5) + delta));
-      day.sleep = next;
-      saveStore();
-      renderSleep();
+    function setSkin(val) {
+      const data = loadData();
+      getToday(data).skin = val;
+      saveData(data);
+      render();
     }
 
-    function toggleMindful(key) {
-      const day = getTodayData();
-      day.mindful[key] = !day.mindful[key];
-      saveStore();
-      renderMindful();
-      updateProgress();
+    function saveName() {
+      const data = loadData();
+      data.name = document.getElementById('nameInput').value.trim();
+      saveData(data);
+      render();
+      showToast('Nome salvato');
     }
 
-    function setMood(key) {
-      const day = getTodayData();
-      day.mood = day.mood === key ? null : key;
-      saveStore();
-      renderMood();
-      updateProgress();
+    function toggleAccordion(id) {
+      document.getElementById(id).classList.toggle('open');
     }
 
-    // =========================================================
-    // NAVIGAZIONE SCHEDE
-    // =========================================================
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
-      document.getElementById(`tab-${tabName}`).classList.add('active');
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.remove('text-salvia-dark');
-        btn.classList.add('text-espresso-soft');
-        btn.querySelector('span').classList.remove('font-semibold');
-        btn.querySelector('span').classList.add('font-medium');
-      });
-
-      const activeBtn = document.getElementById(`nav-${tabName}`);
-      activeBtn.classList.remove('text-espresso-soft');
-      activeBtn.classList.add('text-salvia-dark');
-      activeBtn.querySelector('span').classList.remove('font-medium');
-      activeBtn.querySelector('span').classList.add('font-semibold');
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // =========================================================
-    // SCHEDA RELAX: RESPIRAZIONE 4-4-4-4 & TIMER MASSAGGIO
-    // =========================================================
-    function switchRelaxMode(mode) {
-      const breathPanel = document.getElementById('relax-breath-panel');
-      const massagePanel = document.getElementById('relax-massage-panel');
-      const btnBreath = document.getElementById('mode-btn-breath');
-      const btnMassage = document.getElementById('mode-btn-massage');
-
-      if (mode === 'breath') {
-        breathPanel.classList.remove('hidden');
-        massagePanel.classList.add('hidden');
-        btnBreath.className = 'rounded-xl py-2 text-xs font-semibold transition bg-white text-espresso shadow-sm';
-        btnMassage.className = 'rounded-xl py-2 text-xs font-semibold transition text-espresso-soft';
-      } else {
-        breathPanel.classList.add('hidden');
-        massagePanel.classList.remove('hidden');
-        btnMassage.className = 'rounded-xl py-2 text-xs font-semibold transition bg-white text-espresso shadow-sm';
-        btnBreath.className = 'rounded-xl py-2 text-xs font-semibold transition text-espresso-soft';
-      }
-    }
-
-    // Respirazione 4-4-4-4
-    const BREATH_PHASES = [
-      { label: 'Inspira', scale: 1.42, color: '#cbd7ce' },
-      { label: 'Trattieni', scale: 1.42, color: '#dce3de' },
-      { label: 'Espira', scale: 0.92, color: '#f3ddd6' },
-      { label: 'Pausa', scale: 0.92, color: '#ebe0d6' }
-    ];
-    let breathInterval = null;
-    let breathRunning = false;
-    let breathPhaseIdx = 0;
-    let breathSecLeft = 4;
-
-    function applyBreathVisual() {
-      const p = BREATH_PHASES[breathPhaseIdx];
-      const circle = document.getElementById('breath-circle');
-      document.getElementById('breath-phase').textContent = p.label;
-      document.getElementById('breath-counter').textContent = `${breathSecLeft}s`;
-      circle.style.transform = `scale(${p.scale})`;
-      circle.style.backgroundColor = p.color;
-    }
-
-    function toggleBreath() {
-      const btn = document.getElementById('breath-toggle-btn');
-      if (breathRunning) {
-        clearInterval(breathInterval);
-        breathRunning = false;
-        btn.textContent = 'Riprendi';
-        return;
-      }
-      breathRunning = true;
-      btn.textContent = 'Pausa';
-      applyBreathVisual();
-
-      breathInterval = setInterval(() => {
-        breathSecLeft--;
-        if (breathSecLeft <= 0) {
-          breathPhaseIdx = (breathPhaseIdx + 1) % BREATH_PHASES.length;
-          breathSecLeft = 4;
-        }
-        applyBreathVisual();
-      }, 1000);
-    }
-
-    function resetBreath() {
-      clearInterval(breathInterval);
-      breathRunning = false;
-      breathPhaseIdx = 0;
-      breathSecLeft = 4;
-      const circle = document.getElementById('breath-circle');
-      circle.style.transform = 'scale(1)';
-      document.getElementById('breath-phase').textContent = 'Pronta';
-      document.getElementById('breath-counter').textContent = '4-4-4-4';
-      document.getElementById('breath-toggle-btn').textContent = 'Inizia';
-    }
-
-    // Timer Massaggio / Crema
-    let massageDuration = 120;
-    let massageRemaining = 120;
-    let massageInterval = null;
-    let massageRunning = false;
-
-    function formatMMSS(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      return `${m}:${s}`;
-    }
-
-    function setMassageDuration(seconds) {
-      clearInterval(massageInterval);
-      massageRunning = false;
-      massageDuration = seconds;
-      massageRemaining = seconds;
-      document.getElementById('massage-display').textContent = formatMMSS(seconds);
-      document.getElementById('massage-label').textContent = seconds === 120 ? 'Applicazione Crema' : 'Massaggio Viso';
-      document.getElementById('massage-toggle-btn').textContent = 'Avvia';
-
-      const b2 = document.getElementById('preset-2m');
-      const b5 = document.getElementById('preset-5m');
-      if (seconds === 120) {
-        b2.className = 'px-5 py-2 rounded-full text-xs font-semibold border transition bg-white text-espresso border-white shadow-sm';
-        b5.className = 'px-5 py-2 rounded-full text-xs font-semibold border transition bg-white/45 text-espresso-soft border-white/70';
-      } else {
-        b5.className = 'px-5 py-2 rounded-full text-xs font-semibold border transition bg-white text-espresso border-white shadow-sm';
-        b2.className = 'px-5 py-2 rounded-full text-xs font-semibold border transition bg-white/45 text-espresso-soft border-white/70';
-      }
-    }
-
-    function toggleMassage() {
-      const btn = document.getElementById('massage-toggle-btn');
-      if (massageRunning) {
-        clearInterval(massageInterval);
-        massageRunning = false;
-        btn.textContent = 'Riprendi';
-        return;
-      }
-      if (massageRemaining <= 0) massageRemaining = massageDuration;
-      massageRunning = true;
-      btn.textContent = 'Pausa';
-
-      massageInterval = setInterval(() => {
-        massageRemaining--;
-        document.getElementById('massage-display').textContent = formatMMSS(Math.max(0, massageRemaining));
-        if (massageRemaining <= 0) {
-          clearInterval(massageInterval);
-          massageRunning = false;
-          btn.textContent = 'Avvia';
-          showToast('Momento skincare completato!', '🌸');
-        }
-      }, 1000);
-    }
-
-    function resetMassage() {
-      setMassageDuration(massageDuration);
-    }
-
-    // =========================================================
-    // IMPOSTAZIONI: NOME, BACKUP .JSON, RESTORE .JSON, RESET
-    // =========================================================
-    function saveUserName() {
-      const val = document.getElementById('user-name-input').value.trim();
-      appState.userName = val;
-      saveStore();
-      renderGreeting();
-      showToast('Nome salvato con successo', '✨');
-    }
-
-    function updateSavedDaysCount() {
-      const count = Object.keys(appState.days || {}).length;
-      document.getElementById('saved-days-count').textContent = count;
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.querySelector(`.nav-btn[data-tab="${tab}"]`).classList.add('active');
     }
 
     function exportBackup() {
-      try {
-        const dataStr = JSON.stringify(appState, null, 2);
-        const blob = new Blob([dataStr], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const today = getTodayKey();
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `backup-valentina-ortese-${today}.json`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('Backup scaricato sul telefono', '⬇️');
-      } catch (e) {
-        showToast('Impossibile creare il backup', '⚠️');
-      }
+      const blob = new Blob([JSON.stringify(loadData(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `valentina-ortese-backup-${todayKey}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup esportato');
     }
 
     function importBackup(event) {
       const file = event.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = e => {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (typeof parsed !== 'object' || parsed === null || typeof parsed.days !== 'object' || parsed.days === null) {
-            throw new Error('Formato non valido');
+          if (parsed && typeof parsed === 'object' && parsed.days) {
+            saveData(parsed);
+            render();
+            showToast('Backup ripristinato');
+          } else {
+            showToast('File non valido');
           }
-          appState = {
-            userName: typeof parsed.userName === 'string' ? parsed.userName : '',
-            days: parsed.days
-          };
-          saveStore();
-          renderAllToday();
-          showToast('Backup ripristinato con successo!', '✅');
-        } catch (err) {
-          showToast('File non valido. Scegli un backup .json', '⚠️');
-        } finally {
-          event.target.value = '';
+        } catch {
+          showToast('Errore nel file JSON');
         }
       };
       reader.readAsText(file);
     }
 
-    function openResetModal() {
-      document.getElementById('reset-modal').classList.remove('hidden');
+    // Timer
+    let timerMode = 'breath';
+    let timerSeconds = 120;
+    let timerInt = null;
+    let breathStep = 0;
+
+    function formatTime(s) {
+      const m = String(Math.floor(s / 60)).padStart(2, '0');
+      const sec = String(s % 60).padStart(2, '0');
+      return `${m}:${sec}`;
     }
 
-    function closeResetModal() {
-      document.getElementById('reset-modal').classList.add('hidden');
+    function setTimerMode(mode) {
+      stopTimer();
+      timerMode = mode;
+      document.querySelectorAll('#tab-relax .pill').forEach(p => p.classList.remove('active'));
+      document.getElementById('mode-' + mode).classList.add('active');
+      timerSeconds = mode === 'massage' ? 300 : 120;
+      document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
+      document.getElementById('timerPhase').textContent = 'Pronta';
     }
 
-    function confirmResetAll() {
-      localStorage.removeItem(STORAGE_KEY);
-      appState = { userName: '', days: {} };
-      closeResetModal();
-      renderAllToday();
-      showToast('Tutti i dati locali sono stati cancellati', '🫧');
+    function toggleTimer() {
+      if (timerInt) return stopTimer();
+      document.getElementById('timerToggleBtn').textContent = 'Pausa';
+      const circle = document.getElementById('timerCircle');
+      timerInt = setInterval(() => {
+        timerSeconds--;
+        document.getElementById('timerDisplay').textContent = formatTime(Math.max(0, timerSeconds));
+        if (timerMode === 'breath') {
+          breathStep = (breathStep + 1) % 8;
+          if (breathStep < 4) {
+            circle.classList.add('expand');
+            document.getElementById('timerPhase').textContent = 'Inspira...';
+          } else {
+            circle.classList.remove('expand');
+            document.getElementById('timerPhase').textContent = 'Espira...';
+          }
+        } else {
+          document.getElementById('timerPhase').textContent = 'Movimenti lenti';
+        }
+        if (timerSeconds <= 0) {
+          stopTimer();
+          showToast('Momento relax completato');
+        }
+      }, 1000);
     }
 
-    // Toast Notification
-    let toastTimer = null;
-    function showToast(text, icon = '✨') {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-text').textContent = text;
-      document.getElementById('toast-icon').textContent = icon;
-      toast.classList.remove('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
-      }, 2800);
+    function stopTimer() {
+      clearInterval(timerInt);
+      timerInt = null;
+      document.getElementById('timerToggleBtn').textContent = 'Avvia';
+      document.getElementById('timerCircle').classList.remove('expand');
     }
 
-    // Inizializzazione
-    window.addEventListener('DOMContentLoaded', () => {
-      renderDatesAndTip();
-      renderAllToday();
-    });
+    function resetTimer() {
+      setTimerMode(timerMode);
+    }
+
+    // Audio sintetizzato offline via Web Audio API
+    let audioCtx = null;
+    let activeTrack = null;
+    let stopNodes = [];
+
+    function stopAudio() {
+      stopNodes.forEach(fn => { try { fn(); } catch {} });
+      stopNodes = [];
+      activeTrack = null;
+      document.querySelectorAll('.track-btn').forEach(b => {
+        b.classList.remove('playing');
+        b.lastElementChild.textContent = '▶';
+      });
+    }
+
+    function toggleTrack(idx) {
+      if (activeTrack === idx) return stopAudio();
+      stopAudio();
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const master = audioCtx.createGain();
+      master.gain.value = 0.14;
+      master.connect(audioCtx.destination);
+
+      if (idx < 3) {
+        const chords = [
+          [174.61, 220.00, 261.63],
+          [196.00, 246.94, 293.66],
+          [216.00, 324.00, 432.00]
+        ][idx];
+        chords.forEach(freq => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          g.gain.value = 0.25;
+          osc.connect(g);
+          g.connect(master);
+          osc.start();
+          stopNodes.push(() => osc.stop());
+        });
+      } else {
+        // Suoni della foresta (rumore filtrato morbido)
+        const bufferSize = audioCtx.sampleRate * 2;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const out = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) out[i] = Math.random() * 2 - 1;
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        noise.loop = true;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 650;
+        filter.Q.value = 0.7;
+        noise.connect(filter);
+        filter.connect(master);
+        noise.start();
+        stopNodes.push(() => noise.stop());
+      }
+
+      activeTrack = idx;
+      const btn = document.querySelector(`.track-btn[data-track="${idx}"]`);
+      btn.classList.add('playing');
+      btn.lastElementChild.textContent = '⏸';
+    }
+
+    render();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
